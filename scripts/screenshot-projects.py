@@ -72,7 +72,6 @@ PATHS = {
     "world-transit": "?at=-25,42,2.2",  # the whole globe: North America, Europe and Africa
     "live-earth": "?sat=east&view=earth",  # the Americas; the workflow runs in their daytime
     "recipe-search": "?with=ginger,tofu&site=woks",
-    "cooking-reference": "#pork",  # what goes with pork
 }
 
 # Projects whose picture is only worth showing in daylight: the UTC hours to take them in.

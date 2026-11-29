@@ -40,15 +40,17 @@ export const projects: Project[] = [
   {
     slug: 'cooking-reference',
     title: 'Cooking reference',
-    blurb: 'What goes with what, plus ratios, blends and sauces.',
+    blurb: 'How to cook well without a recipe, for home cooks.',
     summary:
-      'Cook without a recipe. Pick an ingredient to see what it’s cooked with across thousands of recipes, scale 33 classic ratios from bread dough to brine, or make 40 spice blends, pastes and sauces from around the world.',
+      'How to cook well without a recipe. Knife skills and other techniques with the best places to learn them, coffee by weight, 33 classic ratios with a calculator, 40 blends and sauces, and what goes with what across thousands of recipes.',
     status: 'in-progress',
     accent: 'pink',
     started: 'November 2026',
     repo: 'kyle-pace/cooking-reference',
+    // Its own site at cooking.kylepace.net since 2026-11-29.
+    url: 'https://cooking.kylepace.net/',
     imageAlt:
-      'A ruled list of what goes with pork, from soy sauce and Shaoxing wine down, each with a pink bar showing how strong the pairing is.',
+      'The Cooking reference contents page: Techniques, Coffee, Ratios with their figures in pink, and Blends and sauces, each as a ruled list.',
   },
   {
     slug: 'skill-tree',
