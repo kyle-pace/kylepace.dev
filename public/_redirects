@@ -1,15 +1,16 @@
-# Recipe search moved to its own domain as Findish on 2026-11-16. 308 (not 301) so
+# Recipe search moved to its own domain as Findish on 2026-11-16, and became Recipe Aha!
+# at recipeaha.com on 2026-11-29 (findish.now still answers). 308 (not 301) so
 # POSTs to /mcp and /api/with from older Grocery Deals and Henwood builds and from
 # connected AI assistants keep their method and body.
-/recipe-search https://findish.now/ 308
-/recipe-search/ https://findish.now/ 308
-/recipe-search/* https://findish.now/:splat 308
+/recipe-search https://recipeaha.com/ 308
+/recipe-search/ https://recipeaha.com/ 308
+/recipe-search/* https://recipeaha.com/:splat 308
 
-# World cuisine became finDish's Explore section on 2026-11-26. Its own Worker still holds
+# World cuisine became finDish's Explore section on 2026-11-26 (Recipe Aha! since 2026-11-29). Its own Worker still holds
 # the /world-cuisine routes and does this forwarding itself (kyle-pace/world-cuisines);
 # these lines are the fallback if those routes are ever removed.
-/world-cuisine https://findish.now/explore/ 301
-/world-cuisine/ https://findish.now/explore/ 301
-/world-cuisine/about/ https://findish.now/explore/ 301
-/world-cuisine/how-its-built/ https://findish.now/explore/ 301
-/world-cuisine/* https://findish.now/explore/:splat 301
+/world-cuisine https://recipeaha.com/explore/ 301
+/world-cuisine/ https://recipeaha.com/explore/ 301
+/world-cuisine/about/ https://recipeaha.com/explore/ 301
+/world-cuisine/how-its-built/ https://recipeaha.com/explore/ 301
+/world-cuisine/* https://recipeaha.com/explore/:splat 301

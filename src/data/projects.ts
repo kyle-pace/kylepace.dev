@@ -26,8 +26,8 @@ export interface Project {
    */
   imageAlt?: string;
   /**
-   * Where it lives, when it has outgrown kylepace.dev/<slug>/ for its own domain (Findish,
-   * findish.now) or moved into another project (World cuisine, findish.now/explore/). The
+   * Where it lives, when it has outgrown kylepace.dev/<slug>/ for its own domain (Recipe Aha!,
+   * recipeaha.com) or moved into another project (World cuisine, recipeaha.com/explore/). The
    * slug stays as its id for the ship log and activity.
    */
   url?: string;
@@ -67,8 +67,9 @@ export const projects: Project[] = [
   },
   {
     slug: 'world-cuisine',
-    // Since 2026-11-26 it is finDish's Explore section; kylepace.dev/world-cuisine/ forwards there.
-    url: 'https://findish.now/explore/',
+    // Since 2026-11-26 it is the Explore section of Recipe Aha! (finDish until 2026-11-29);
+    // kylepace.dev/world-cuisine/ forwards there.
+    url: 'https://recipeaha.com/explore/',
     title: 'World cuisine',
     blurb: 'The world’s cuisines and dishes on one globe.',
     summary:
@@ -95,15 +96,16 @@ export const projects: Project[] = [
   },
   {
     slug: 'recipe-search',
-    url: 'https://findish.now/',
-    title: 'Findish',
+    // Findish until 2026-11-29, when it became Recipe Aha! at recipeaha.com.
+    url: 'https://recipeaha.com/',
+    title: 'Recipe Aha!',
     blurb: 'One search box for the recipe sites I trust.',
     summary:
       'One search box across The Woks of Life, Hot Thai Kitchen, Smitten Kitchen and the YouTube channels of the cooks I learn from, from a small index of my own. Search by dish, by what you have or by creator; every result opens on the creator’s site.',
     status: 'in-progress',
     accent: 'mint',
     started: 'November 2026',
-    repo: 'kyle-pace/recipe-search',
+    repo: 'kyle-pace/findish',
     imageAlt:
       'The finDish logo over a search box holding “from The Woks of Life”, “ginger” and “tofu” as tags, above rows of dish photos and recipe names.',
   },

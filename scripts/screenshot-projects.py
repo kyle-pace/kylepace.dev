@@ -56,10 +56,10 @@ SELECTORS = {
 TOP_OF_PAGE = {"recipe-search"}
 
 # Where to take the picture when it isn't the page the card links to. World cuisine's card
-# opens finDish's Explore page (findish.now/explore/), but its picture is the globe itself:
+# opens Recipe Aha!'s Explore page (recipeaha.com/explore/), but its picture is the globe itself:
 # the app as finDish embeds it, turned to Europe, Africa and Asia rather than open ocean.
 SHOT_URLS = {
-    "world-cuisine": "https://findish.now/explore/app/?embed&lng=30",
+    "world-cuisine": "https://recipeaha.com/explore/app/?embed&lng=30",
 }
 
 # Projects that fill the window with fixed layers (a full-window globe under floating

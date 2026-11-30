@@ -15,12 +15,12 @@ const others = [
     url: 'https://kylepace.net/',
     listUrl: 'https://kylepace.net/allowed-hosts.txt',
   },
-  // Findish publishes its own list too.
+  // Recipe Aha! (Findish until 2026-11-29) publishes its own list too.
   {
-    name: 'Findish',
-    repo: 'kyle-pace/recipe-search',
-    url: 'https://findish.now/',
-    listUrl: 'https://findish.now/allowed-hosts.txt',
+    name: 'Recipe Aha!',
+    repo: 'kyle-pace/findish',
+    url: 'https://recipeaha.com/',
+    listUrl: 'https://recipeaha.com/allowed-hosts.txt',
   },
 ];
 

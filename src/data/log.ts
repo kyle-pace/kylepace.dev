@@ -33,7 +33,7 @@ export const log: LogEntry[] = [
     notes: [
       'World cuisine and finDish were two halves of one idea: one knows what a cuisine is and what goes in its dishes, the other knows where the recipes are. Now a page like Korean recipes has both, the recipes first and then what Korean cooking is, its dishes, its key ingredients and a few cookbooks. Old World cuisine links forward to their new home.',
     ],
-    href: 'https://findish.now/explore/',
+    href: 'https://recipeaha.com/explore/',
   },
   {
     date: '2026-11-19',
