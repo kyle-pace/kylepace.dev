@@ -25,7 +25,7 @@ The workflow only knows what each page looks like from the settings below. Chang
 
 - **A new lab or app is added.** Labs come from `src/data/projects.ts` on their own; a new app needs its address in `APPS`. Run the workflow with its name once it's live.
 - **A card shows the wrong part of the page.** Add a CSS selector for the interesting part (the tree, the globe, the map) to `SELECTORS`, or put the project in `TOP_OF_PAGE` if its whole first screen is the app. If the app fills the window with fixed layers (a full-window globe), put it in `WHOLE_WINDOW` instead: `TOP_OF_PAGE` hides fixed elements, which would hide the app.
-- **A lab moves or becomes part of another site.** The card follows its `url` in `projects.ts`. If the picture should come from a different page than the one the card opens (World cuisine's card opens finDish's Explore page, but its picture is the globe app), give that address in `SHOT_URLS`. A selector that no longer matches makes the run red every time until this is fixed.
+- **A lab moves or becomes part of another site.** The card follows its `url` in `projects.ts`. If the picture should come from a different page than the one the card opens (World cuisine's card opens Recipe Aha!'s Explore page, but its picture is the globe app), give that address in `SHOT_URLS`. A selector that no longer matches makes the run red every time until this is fixed.
 - **A card opens empty.** Add a query string or `#hash` that shows a good state to `PATHS`.
 - **A card is caught loading.** Add a "ready" test to `READY`.
 - **A card only looks right at some hours** (Live Earth needs daylight over the Americas). Give its UTC hours in `DAYLIGHT_UTC`; outside them the card waits for the next run.
