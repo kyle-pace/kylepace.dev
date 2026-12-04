@@ -73,7 +73,7 @@ export const projects: Project[] = [
     title: 'World cuisine',
     blurb: 'The world’s cuisines and dishes on one globe.',
     summary:
-      'Wikipedia’s 600-plus cuisines and their dishes on one globe. Search an ingredient to see where in the world it’s cooked with, follow a dish to where it’s from, and find recipe sites and cookbooks to start cooking. It now lives inside finDish, as its Explore section.',
+      'Wikipedia’s 600-plus cuisines and their dishes on one globe. Search an ingredient to see where in the world it’s cooked with, follow a dish to where it’s from, and find recipe sites and cookbooks to start cooking. It now lives inside Recipe Aha!, as its Explore section.',
     status: 'in-progress',
     accent: 'tangerine',
     started: 'November 2026',
