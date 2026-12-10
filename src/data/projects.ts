@@ -27,7 +27,7 @@ export interface Project {
   imageAlt?: string;
   /**
    * Where it lives, when it has outgrown kylepace.dev/<slug>/ for its own domain (Recipe Aha!,
-   * recipeaha.com) or moved into another project (World cuisine, recipeaha.com/explore/). The
+   * recipeaha.com) or moved into another project (World cuisine, cookreference.com/globe/). The
    * slug stays as its id for the ship log and activity.
    */
   url?: string;
@@ -39,7 +39,7 @@ export const projectHref = (p: Pick<Project, 'slug' | 'url'>) => p.url ?? `https
 export const projects: Project[] = [
   {
     slug: 'cooking-reference',
-    title: 'Cooking reference',
+    title: 'Cooking Reference',
     blurb: 'How to cook well without a recipe, for home cooks.',
     summary:
       'How to cook well without a recipe. Knife skills and other techniques with the best places to learn them, coffee by weight, 33 classic ratios with a calculator, 40 blends and sauces, and what goes with what across thousands of recipes.',
@@ -47,8 +47,9 @@ export const projects: Project[] = [
     accent: 'pink',
     started: 'November 2026',
     repo: 'kyle-pace/cooking-reference',
-    // Its own site at cooking.kylepace.net since 2026-11-29.
-    url: 'https://cooking.kylepace.net/',
+    // Its own site at cookreference.com since 2026-12-10 (cooking.kylepace.net from
+    // 2026-11-29, turned off without redirects).
+    url: 'https://cookreference.com/',
     imageAlt:
       'The Cooking reference contents page: Techniques, Coffee, Ratios with their figures in pink, and Blends and sauces, each as a ruled list.',
   },
@@ -67,13 +68,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'world-cuisine',
-    // Since 2026-11-26 it is the Explore section of Recipe Aha! (finDish until 2026-11-29);
-    // kylepace.dev/world-cuisine/ forwards there.
-    url: 'https://recipeaha.com/explore/',
+    // Its globe lives in Cooking Reference (cookreference.com/globe/) since 2026-12-06, which
+    // the card links to. kylepace.dev/world-cuisine/ still forwards to Recipe Aha!'s Explore.
+    url: 'https://cookreference.com/globe/',
     title: 'World cuisine',
     blurb: 'The world’s cuisines and dishes on one globe.',
     summary:
-      'Wikipedia’s 600-plus cuisines and their dishes on one globe. Search an ingredient to see where in the world it’s cooked with, follow a dish to where it’s from, and find recipe sites and cookbooks to start cooking. It now lives inside finDish, as its Explore section.',
+      'Wikipedia’s 600-plus cuisines and their dishes on one globe. Search an ingredient to see where in the world it’s cooked with, follow a dish to where it’s from, and find recipe sites and cookbooks to start cooking. It now lives in Cooking Reference, as its globe.',
     status: 'in-progress',
     accent: 'tangerine',
     started: 'November 2026',
