@@ -65,26 +65,15 @@ export const apps: App[] = [
     ],
   },
   {
-    id: 'henwood',
-    name: 'Henwood',
-    tagline: 'Your pantry, your recipes, one friendly hen keeping track.',
-    summary:
-      'Keep track of what’s in your kitchen, save recipes from anywhere, and find out what you can cook with what you have. Just say what changed (“out of eggs, low on rice”), or ask Siri while your hands are full.',
-    icon: '/apps/henwood.svg',
-    imageAlt: 'A round brown hen above the word Henwood in a big serif and the line “Your pantry, your recipes, one friendly hen keeping track.”',
-    accent: 'sage',
-    platforms: [
-      { name: 'Web', status: 'live', url: 'https://henwood.app', label: 'henwood.app' },
-      { name: 'iPhone, iPad and Mac', status: 'coming-soon', store: 'app-store' },
-    ],
-  },
-  {
     id: 'recipe-aha',
     name: 'Recipe Aha!',
     tagline: 'Find a dish from independent cooks worth knowing.',
     summary:
       'One search across a hand-picked group of independent cooks, from The Woks of Life and Hot Thai Kitchen to Smitten Kitchen. Search by dish, by what you have or by creator, and every recipe opens on the cook’s own site, with ways to back them.',
-    accent: 'coral',
+    icon: '/apps/recipe-aha.png',
+    iconFill: true,
+    // Tangerine is the kp-design accent closest to the app icon's orange.
+    accent: 'tangerine',
     kind: 'app + website',
     lab: 'recipe-search',
     platforms: [
@@ -98,6 +87,20 @@ export const apps: App[] = [
         store: 'testflight',
         label: 'TestFlight beta coming soon',
       },
+    ],
+  },
+  {
+    id: 'henwood',
+    name: 'Henwood',
+    tagline: 'Your pantry, your recipes, one friendly hen keeping track.',
+    summary:
+      'Keep track of what’s in your kitchen, save recipes from anywhere, and find out what you can cook with what you have. Just say what changed (“out of eggs, low on rice”), or ask Siri while your hands are full.',
+    icon: '/apps/henwood.svg',
+    imageAlt: 'A round brown hen above the word Henwood in a big serif and the line “Your pantry, your recipes, one friendly hen keeping track.”',
+    accent: 'sage',
+    platforms: [
+      { name: 'Web', status: 'live', url: 'https://henwood.app', label: 'henwood.app' },
+      { name: 'iPhone, iPad and Mac', status: 'coming-soon', store: 'app-store' },
     ],
   },
 ];
