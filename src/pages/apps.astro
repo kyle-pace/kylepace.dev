@@ -8,16 +8,17 @@ const statusLabel = { live: 'Live', beta: 'Beta', 'coming-soon': 'Coming soon' }
 
 <DevLayout
   title="Apps"
-  description="Free apps Kyle Pace designs and builds himself, starting with Seattle Grocery Deals and Henwood."
+  description="Free apps Kyle Pace designs and builds himself: Seattle Grocery Deals, Henwood and Recipe Aha!"
   image="/og-apps.png"
-  imageAlt="Apps by Kyle Pace: Seattle Grocery Deals and Henwood, small free apps about food."
+  imageAlt="Apps by Kyle Pace: Seattle Grocery Deals, Henwood and Recipe Aha!, small free apps about food."
 >
   <header class="intro">
     <p class="eyebrow">Apps</p>
     <h1>Things I build after hours.</h1>
     <p class="lede prose">
       Small, free apps I design and build myself. Right now they’re all about food: finding the
-      week’s best grocery deals, and cooking with what you already have.
+      week’s best grocery deals, finding recipes from cooks worth knowing, and cooking with what
+      you already have.
     </p>
   </header>
 
@@ -34,8 +35,18 @@ const statusLabel = { live: 'Live', beta: 'Beta', 'coming-soon': 'Coming soon' }
             <p>{app.summary}</p>
             <ul class="platforms" aria-label={`Where to get ${app.name}`}>
               {app.platforms.map((platform) => (
-                <li class:list={['platform', platform.status, platform.store && 'store']}>
-                  {platform.store === 'testflight' && platform.url ? (
+                // A TestFlight beta shows its badge once it's open (a url and not coming-soon);
+                // until then it's a plain pill.
+                <li
+                  class:list={[
+                    'platform',
+                    platform.status,
+                    (platform.store === 'app-store' ||
+                      (platform.store === 'testflight' && platform.url && platform.status !== 'coming-soon')) &&
+                      'store',
+                  ]}
+                >
+                  {platform.store === 'testflight' && platform.url && platform.status !== 'coming-soon' ? (
                     <>
                       <a class="testflight" href={platform.url}>
                         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
@@ -58,7 +69,7 @@ const statusLabel = { live: 'Live', beta: 'Beta', 'coming-soon': 'Coming soon' }
                         TestFlight is Apple’s free app for trying apps before they reach the App Store.
                       </p>
                     </>
-                  ) : platform.store ? (
+                  ) : platform.store === 'app-store' ? (
                     platform.url && platform.status !== 'coming-soon' ? (
                       <a class="badge" href={platform.url}>
                         <img src="/badges/app-store.svg" alt={`Download ${app.name} on the App Store`} width="120" height="40" />
@@ -78,7 +89,7 @@ const statusLabel = { live: 'Live', beta: 'Beta', 'coming-soon': 'Coming soon' }
                   ) : (
                     <span>
                       <span class="dot" aria-hidden="true" />
-                      {platform.name}: {statusLabel[platform.status]}
+                      {platform.name}: {platform.label ?? statusLabel[platform.status]}
                     </span>
                   )}
                 </li>

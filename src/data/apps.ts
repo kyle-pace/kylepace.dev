@@ -14,6 +14,8 @@
     made by scripts/screenshot-projects.py) for anyone who can't see it.
   - kind: the small label over the app's name on the home page shelf. Leave it out to show
     "app"; set it when the app is more than that (Seattle Grocery Deals is also a full website).
+  - lab: the slug in src/data/projects.ts when the app is also listed as a lab. The home page
+    shelf then shows the lab's card only, so the same thing doesn't appear twice.
   - caseStudy: the full kylepace.net address of its case study. Add it once the case study
     is published there; until then nothing shows.
 */
@@ -34,6 +36,8 @@ export interface App {
   /** Shelf label on the home page; defaults to 'app'. */
   kind?: string;
   platforms: { name: string; status: AppStatus; url?: string; label?: string; store?: 'app-store' | 'testflight' }[];
+  /** Also listed as this lab in src/data/projects.ts; the home shelf shows only the lab. */
+  lab?: string;
   caseStudy?: string;
 }
 
@@ -72,6 +76,28 @@ export const apps: App[] = [
     platforms: [
       { name: 'Web', status: 'live', url: 'https://henwood.app', label: 'henwood.app' },
       { name: 'iPhone, iPad and Mac', status: 'coming-soon', store: 'app-store' },
+    ],
+  },
+  {
+    id: 'recipe-aha',
+    name: 'Recipe Aha!',
+    tagline: 'Find a dish from independent cooks worth knowing.',
+    summary:
+      'One search across a hand-picked group of independent cooks, from The Woks of Life and Hot Thai Kitchen to Smitten Kitchen. Search by dish, by what you have or by creator, and every recipe opens on the cook’s own site, with ways to back them.',
+    accent: 'coral',
+    kind: 'app + website',
+    lab: 'recipe-search',
+    platforms: [
+      { name: 'Web', status: 'live', url: 'https://recipeaha.com/', label: 'recipeaha.com' },
+      // The public TestFlight link, waiting on Apple's beta review. Once it's approved, change
+      // status to 'beta' and the TestFlight badge appears (the label only shows until then).
+      {
+        name: 'iPhone',
+        status: 'coming-soon',
+        url: 'https://testflight.apple.com/join/MxqhVJwM',
+        store: 'testflight',
+        label: 'TestFlight beta coming soon',
+      },
     ],
   },
 ];
