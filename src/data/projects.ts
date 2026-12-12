@@ -102,13 +102,13 @@ export const projects: Project[] = [
     title: 'Recipe Aha!',
     blurb: 'One search box for the recipe sites I trust.',
     summary:
-      'One search box across The Woks of Life, Hot Thai Kitchen, Smitten Kitchen and the YouTube channels of the cooks I learn from, from a small index of my own. Search by dish, by what you have or by creator; every result opens on the creator’s site.',
+      'One search box across the recipe sites and YouTube channels of the cooks I learn from, from a small index of my own. Search by dish, by what you have or by creator; every result opens on the creator’s site.',
     status: 'in-progress',
     accent: 'mint',
     started: 'November 2026',
     repo: 'kyle-pace/findish',
     imageAlt:
-      'The Recipe Aha! wordmark over a search box holding “from The Woks of Life”, “ginger” and “tofu” as tags, with Filters and a count of the recipes that use both.',
+      'The Recipe Aha! wordmark over a search box holding a creator, “ginger” and “tofu” as tags, with Filters and a count of the recipes that use both.',
   },
   {
     slug: 'live-earth',

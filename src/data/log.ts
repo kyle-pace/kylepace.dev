@@ -141,7 +141,7 @@ export const log: LogEntry[] = [
   {
     date: '2026-11-08',
     about: 'recipe-search',
-    text: 'Added Alton Brown, from his site and his YouTube channel.',
+    text: 'Added another cook, from their site and their YouTube channel.',
   },
   {
     date: '2026-11-08',
