@@ -43,17 +43,29 @@ APPS = {
 # Apps have no activity feed here, so their cards are retaken once they're this old.
 APP_MAX_AGE = timedelta(days=30)
 
-# The part of each page worth showing. Projects not listed use the first large
-# element below the page intro.
-SELECTORS = {
-    "skill-tree": "#skill-tree",
-    "world-transit": ".frame",
-    "live-earth": "[data-viewer]",
+# Every card is the same frame: a 672 by 420 window (16:10) onto the page, saved at
+# 1280 by 800. That's about twice the size the old whole-page shots showed things at, so
+# text on a card reads at the same size from card to card, and each card shows one moment
+# of the app instead of a whole page shrunk down.
+FRAME_W, FRAME_H = 672, 420
+OUT_W = 1280
+
+# Apps and most labs are shot at the frame's own width, so their layout fits it and nothing
+# is cut off mid-line. A lab listed here is shot from the top of this element instead of the
+# top of the page (moved up by the number given, to keep a heading in view).
+ANCHORS = {
+    "skill-tree": ("#skill-tree .stage", 0),  # the blueprint grid of trees, below the track list
 }
 
-# Projects shot from the top of the page, like the apps, because the whole first screen
-# is the app (Findish: the logo, the search box and the first results).
-TOP_OF_PAGE = {"recipe-search"}
+# Globes size themselves to the window's height, so these are shot in a window the frame's
+# height and wide enough to keep the side panels clear of the middle, and the frame is
+# centered on the globe: the whole globe, big, without the controls around it.
+# Each gives the element to center on (None: the window's middle) and the window's width.
+CENTERED = {
+    "world-transit": (".frame", 1600),
+    "live-earth": ("[data-viewer]", 1280),
+    "world-cuisine": (None, 1600),
+}
 
 # Where to take the picture when it isn't the page the card links to. World cuisine's card
 # opens Recipe Aha!'s Explore page (recipeaha.com/explore/), but its picture is the globe itself:
@@ -61,11 +73,6 @@ TOP_OF_PAGE = {"recipe-search"}
 SHOT_URLS = {
     "world-cuisine": "https://recipeaha.com/explore/app/?embed&lng=30",
 }
-
-# Projects that fill the window with fixed layers (a full-window globe under floating
-# controls): shot as the whole window, with nothing hidden, since hiding fixed elements
-# would hide the app itself.
-WHOLE_WINDOW = {"world-cuisine"}
 
 # A state worth showing, for projects that open empty.
 PATHS = {
@@ -86,13 +93,6 @@ READY = {
     "live-earth": "document.querySelector('[data-status]')?.hidden && !document.querySelector('.is-loading')",
     "world-cuisine": "!document.getElementById('loading')",  # "Setting the table…" is gone
 }
-
-FIRST_BIG = """() => {
-  const els = [...(document.querySelector('main') || document.body).querySelectorAll('*')]
-    .filter(e => { const r = e.getBoundingClientRect(); return r.width > 600 && r.height > 300 && r.top > 150; });
-  els.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
-  if (els[0]) els[0].setAttribute('data-shot', '');
-}"""
 
 HIDE_FIXED = """() => document.querySelectorAll('body *').forEach(e => {
   if (getComputedStyle(e).position === 'fixed') e.style.visibility = 'hidden';
@@ -154,45 +154,48 @@ def image_path(name):
 
 
 async def shoot(browser, name, projects, dest):
-    # Dark mode, reduced motion so nothing is caught mid-animation.
-    # A whole-window shot uses a window the card's shape (16:10), so nothing at its edges is cut.
-    height = 800 if name in WHOLE_WINDOW else 900
+    """One frame of the page, FRAME_W by FRAME_H, saved OUT_W wide."""
+    wide = name in CENTERED
+    # Dark mode, reduced motion so nothing is caught mid-animation. Drawn at the frame's zoom,
+    # so the saved image is sharp rather than blown up.
     page = await browser.new_page(
-        viewport={"width": 1280, "height": height}, color_scheme="dark", reduced_motion="reduce"
+        viewport={"width": CENTERED[name][1], "height": FRAME_H} if wide else {"width": FRAME_W, "height": 900},
+        device_scale_factor=OUT_W / FRAME_W,
+        color_scheme="dark",
+        reduced_motion="reduce",
     )
     try:
         response = await page.goto(url_for(name, projects), wait_until="networkidle", timeout=60_000)
         if response and not response.ok:
             raise RuntimeError(f"HTTP {response.status}")
-        if name in APPS or name in TOP_OF_PAGE:
-            await page.evaluate(HIDE_FIXED)
-            await page.wait_for_timeout(3000)
-            await page.screenshot(path=str(dest), clip={"x": 0, "y": 0, "width": 1280, "height": 800})
-            return
-        if name in WHOLE_WINDOW:
-            if name in READY:
-                await page.wait_for_function(READY[name], timeout=90_000)
-            await page.wait_for_timeout(4000)  # let the globe draw
-            await page.screenshot(path=str(dest), clip={"x": 0, "y": 0, "width": 1280, "height": 800})
-            return
-        selector = SELECTORS.get(name)
-        if not selector:
-            await page.evaluate(FIRST_BIG)
-            selector = "[data-shot]"
-        el = page.locator(selector).first
-        # Hide floating controls (like the display settings button) and line the view up with the top.
-        await page.add_style_tag(content="body *:is([style*='position: fixed'], .display-settings, .ds-trigger) { visibility: hidden !important; }")
-        await page.evaluate(HIDE_FIXED)
-        await el.evaluate("e => e.scrollIntoView({ block: 'start' })")
         if name in READY:
             await page.wait_for_function(READY[name], timeout=90_000)
-        await page.wait_for_timeout(4000)  # let maps, globes and canvases draw
-        box = await el.bounding_box()
-        if not box:
-            raise RuntimeError(f"nothing matched {selector}")
-        height = min(box["height"], box["width"] * 10 / 16)
+        if wide:
+            selector, width = CENTERED[name]
+            cx = width / 2
+            if selector:
+                box = await page.locator(selector).first.bounding_box()
+                if not box:
+                    raise RuntimeError(f"nothing matched {selector}")
+                cx = box["x"] + box["width"] / 2
+            await page.wait_for_timeout(4000)  # let maps, globes and canvases draw
+            x, y = min(max(cx - FRAME_W / 2, 0), width - FRAME_W), 0
+        else:
+            # Hide floating controls (like the display settings button) so they don't cover the frame.
+            await page.add_style_tag(content="body *:is([style*='position: fixed'], .display-settings, .ds-trigger) { visibility: hidden !important; }")
+            await page.evaluate(HIDE_FIXED)
+            await page.wait_for_timeout(3000)  # let images and canvases draw
+            y = 0
+            if name in ANCHORS:
+                selector, lift = ANCHORS[name]
+                el = page.locator(selector).first
+                await el.wait_for(timeout=30_000)
+                # Where the element starts on the page, less the lift. The frame is taken from
+                # the whole page (full_page below), so this is a page position, not a window one.
+                y = max(await el.evaluate("e => e.getBoundingClientRect().top + scrollY") - lift, 0)
+            x = 0
         await page.screenshot(
-            path=str(dest), clip={"x": box["x"], "y": box["y"], "width": box["width"], "height": height}
+            path=str(dest), full_page=not wide, clip={"x": x, "y": y, "width": FRAME_W, "height": FRAME_H}
         )
     finally:
         await page.close()
