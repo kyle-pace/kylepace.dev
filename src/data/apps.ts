@@ -69,7 +69,7 @@ export const apps: App[] = [
     name: 'Recipe Aha!',
     tagline: 'Find a dish from independent cooks worth knowing.',
     summary:
-      'One search across a hand-picked group of independent cooks, from The Woks of Life and Hot Thai Kitchen to Smitten Kitchen. Search by dish, by what you have or by creator, and every recipe opens on the cook’s own site, with ways to back them.',
+      'One search across a hand-picked group of independent cooks, bloggers and YouTubers from around the world. Search by dish, by what you have or by creator, and every recipe opens on the cook’s own site, with ways to back them.',
     icon: '/apps/recipe-aha.png',
     iconFill: true,
     // Tangerine is the kp-design accent closest to the app icon's orange.
