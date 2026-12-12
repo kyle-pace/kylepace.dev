@@ -17,7 +17,8 @@ const shot = (path: string) => shots[`../assets/${path}.png`]?.default;
 // Apps and labs together, whatever was worked on most recently first (src/lib/log.ts).
 const shelf = byRecent(
   [
-    ...apps.map((a) => ({
+    // An app that's also a lab shows once, as the lab.
+    ...apps.filter((a) => !a.lab).map((a) => ({
       about: a.id,
       kind: a.kind ?? 'app',
       title: a.name,
