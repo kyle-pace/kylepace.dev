@@ -5,7 +5,7 @@ description: Retake the screenshots shown on kylepace.dev's lab and app cards. U
 
 # Card screenshots
 
-Each card on the home page and `/labs/` shows a screenshot of the real thing: `src/assets/projects/<slug>.png` for labs and `src/assets/apps/<id>.png` for apps. `scripts/screenshot-projects.py` takes them from the live sites in dark mode at 1280 px, and Astro turns them into small WebP files at build.
+Each card on the home page and `/labs/` shows a screenshot of the real thing: `src/assets/projects/<slug>.png` for labs and `src/assets/apps/<id>.png` for apps. `scripts/screenshot-projects.py` takes them from the live sites in dark mode, as one 672 by 420 frame of each page saved at 1280 by 800, and Astro turns them into small WebP files at build.
 
 ## They keep themselves current
 
@@ -24,7 +24,7 @@ To retake cards now, run the workflow from the Actions tab: leave the names empt
 The workflow only knows what each page looks like from the settings below. Change them when:
 
 - **A new lab or app is added.** Labs come from `src/data/projects.ts` on their own; a new app needs its address in `APPS`. Run the workflow with its name once it's live.
-- **A card shows the wrong part of the page.** Add a CSS selector for the interesting part (the tree, the globe, the map) to `SELECTORS`, or put the project in `TOP_OF_PAGE` if its whole first screen is the app. If the app fills the window with fixed layers (a full-window globe), put it in `WHOLE_WINDOW` instead: `TOP_OF_PAGE` hides fixed elements, which would hide the app.
+- **A card shows the wrong part of the page.** Every card is the same frame: a 672 by 420 window (16:10), saved at 1280 by 800, so things show at about twice the size a whole-page shot would and every card reads at the same scale. By default it's the top of the page in a window that width. To start lower down, add the element to `ANCHORS` (the skill tree starts at its grid of trees). For a globe or map that sizes itself to the window, add it to `CENTERED` with the element to center on and a window width that keeps side panels out of the frame.
 - **A lab moves or becomes part of another site.** The card follows its `url` in `projects.ts`. If the picture should come from a different page than the one the card opens (World cuisine's card opens finDish's Explore page, but its picture is the globe app), give that address in `SHOT_URLS`. A selector that no longer matches makes the run red every time until this is fixed.
 - **A card opens empty.** Add a query string or `#hash` that shows a good state to `PATHS`.
 - **A card is caught loading.** Add a "ready" test to `READY`.
