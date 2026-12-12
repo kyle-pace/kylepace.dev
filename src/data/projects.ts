@@ -51,7 +51,7 @@ export const projects: Project[] = [
     // 2026-11-29, turned off without redirects).
     url: 'https://cookreference.com/',
     imageAlt:
-      'The Cooking reference contents page: Techniques, Coffee, Ratios with their figures in pink, and Blends and sauces, each as a ruled list.',
+      'The Cooking Reference home page: its name, links to Techniques, Cuisines, Ingredients, Ratios and more, and a big serif question, “What do you want to cook, make or do?”, over a search box.',
   },
   {
     slug: 'skill-tree',
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     started: 'November 2026',
     repo: 'kyle-pace/skill-tree',
     imageAlt:
-      'Career tracks listed down the left like binder tabs, beside small skill trees drawn on blueprint graph paper and a panel of quests in progress.',
+      'Three small skill trees, Hospitality, Project to Product and Design, drawn in orange, blue and pink on blueprint graph paper under the heading All tracks.',
   },
   {
     slug: 'world-cuisine',
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     started: 'November 2026',
     // The repo kept its first name when the experiment was renamed World cuisine.
     repo: 'kyle-pace/cuisine-explorer',
-    imageAlt: 'A globe turned to Europe, Africa and the Middle East, countries colored by continent, beside a search box and a list of nearby cuisines.',
+    imageAlt: 'A dark globe turned to Europe, Africa and the Middle East, its countries colored by continent.',
   },
   {
     slug: 'world-transit',
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     started: 'November 2026',
     repo: 'kyle-pace/world-transit',
     imageAlt:
-      'A dark globe over the North Atlantic, with Europe thick with colored transit lines and more along the US East Coast, beside a green sign reading World transit with search and a legend.',
+      'A close view of a dark globe over the North Atlantic, with Europe thick with colored transit lines and more along the US East Coast.',
   },
   {
     slug: 'recipe-search',
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     started: 'November 2026',
     repo: 'kyle-pace/findish',
     imageAlt:
-      'The finDish logo over a search box holding “from The Woks of Life”, “ginger” and “tofu” as tags, above rows of dish photos and recipe names.',
+      'The Recipe Aha! wordmark over a search box holding “from The Woks of Life”, “ginger” and “tofu” as tags, with Filters and a count of the recipes that use both.',
   },
   {
     slug: 'live-earth',
@@ -121,6 +121,6 @@ export const projects: Project[] = [
     started: 'November 2026',
     repo: 'kyle-pace/live-earth',
     imageAlt:
-      'The whole Earth from over the Americas on a black screen, beside controls for picking a satellite, a view and a time-lapse.',
+      'The whole Earth from over the Americas, swirled with cloud, on a black screen.',
   },
 ];

@@ -51,7 +51,7 @@ export const apps: App[] = [
     icon: '/apps/seattle-grocery-deals.png',
     iconFill: true,
     imageAlt:
-      'The This week page on a deep blue background: a search box, store filters, a “Fresh off the press” note from a crow, and persimmons on sale at 99 Ranch.',
+      'The top of the This week page on a deep blue background: a line about the week’s deals, a search box, store filters and a “Fresh off the press” note from a crow.',
     accent: 'evening',
     kind: 'app + website',
     platforms: [
@@ -71,7 +71,7 @@ export const apps: App[] = [
     summary:
       'Keep track of what’s in your kitchen, save recipes from anywhere, and find out what you can cook with what you have. Just say what changed (“out of eggs, low on rice”), or ask Siri while your hands are full.',
     icon: '/apps/henwood.svg',
-    imageAlt: 'A round brown hen above the word Henwood in a big serif, with a green Coming soon pill.',
+    imageAlt: 'A round brown hen above the word Henwood in a big serif and the line “Your pantry, your recipes, one friendly hen keeping track.”',
     accent: 'sage',
     platforms: [
       { name: 'Web', status: 'live', url: 'https://henwood.app', label: 'henwood.app' },

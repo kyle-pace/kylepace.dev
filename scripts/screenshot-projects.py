@@ -55,6 +55,7 @@ OUT_W = 1280
 # top of the page (moved up by the number given, to keep a heading in view).
 ANCHORS = {
     "skill-tree": ("#skill-tree .stage", 0),  # the blueprint grid of trees, below the track list
+    "henwood": ("#hen", 12),  # the hen, the name and the tagline, without the space above
 }
 
 # Globes size themselves to the window's height, so these are shot in a window the frame's
