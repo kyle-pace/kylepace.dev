@@ -248,9 +248,11 @@ const statusLabel = { live: 'Live', beta: 'Beta', 'coming-soon': 'Coming soon' }
     gap: var(--space-3);
   }
 
+  /* Apple's badge at 48px tall (the minimum is 40px), drawn as is: no fill behind it,
+     so its rounded corners stay clean in dark mode. */
   .badge img {
     display: block;
-    height: 2.5rem;
+    height: 3rem;
     width: auto;
   }
 
@@ -320,7 +322,7 @@ const statusLabel = { live: 'Live', beta: 'Beta', 'coming-soon': 'Coming soon' }
     text-decoration: none;
   }
 
-  .platform.live > a {
+  .platform.live:not(.store) > a {
     background: var(--ink);
     border-color: var(--ink);
     color: var(--bg);
