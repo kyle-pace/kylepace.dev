@@ -43,6 +43,28 @@ export interface App {
 
 export const apps: App[] = [
   {
+    id: 'recipe-aha',
+    name: 'Recipe Aha!',
+    tagline: 'Find a dish from independent cooks worth knowing.',
+    summary:
+      'One search across a hand-picked group of independent cooks, bloggers and YouTubers from around the world. Search by dish, by what you have or by creator, and every recipe opens on the cook’s own site, with ways to back them.',
+    icon: '/apps/recipe-aha.png',
+    iconFill: true,
+    // Tangerine is the kp-design accent closest to the app icon's orange.
+    accent: 'tangerine',
+    kind: 'app + website',
+    lab: 'recipe-search',
+    platforms: [
+      { name: 'Web', status: 'live', url: 'https://recipeaha.com/', label: 'recipeaha.com' },
+      {
+        name: 'iPhone',
+        status: 'live',
+        url: 'https://apps.apple.com/us/app/recipe-aha/id6846350106',
+        store: 'app-store',
+      },
+    ],
+  },
+  {
     id: 'seattle-grocery-deals',
     name: 'Seattle Grocery Deals',
     tagline: 'Seattle grocery sales, sorted. Updated as each new flyer comes out.',
@@ -61,31 +83,6 @@ export const apps: App[] = [
         status: 'beta',
         url: 'https://testflight.apple.com/join/NbQ9pXvw',
         store: 'testflight',
-      },
-    ],
-  },
-  {
-    id: 'recipe-aha',
-    name: 'Recipe Aha!',
-    tagline: 'Find a dish from independent cooks worth knowing.',
-    summary:
-      'One search across a hand-picked group of independent cooks, bloggers and YouTubers from around the world. Search by dish, by what you have or by creator, and every recipe opens on the cook’s own site, with ways to back them.',
-    icon: '/apps/recipe-aha.png',
-    iconFill: true,
-    // Tangerine is the kp-design accent closest to the app icon's orange.
-    accent: 'tangerine',
-    kind: 'app + website',
-    lab: 'recipe-search',
-    platforms: [
-      { name: 'Web', status: 'live', url: 'https://recipeaha.com/', label: 'recipeaha.com' },
-      // The public TestFlight link, waiting on Apple's beta review. Once it's approved, change
-      // status to 'beta' and the TestFlight badge appears (the label only shows until then).
-      {
-        name: 'iPhone',
-        status: 'coming-soon',
-        url: 'https://testflight.apple.com/join/MxqhVJwM',
-        store: 'testflight',
-        label: 'TestFlight beta coming soon',
       },
     ],
   },
