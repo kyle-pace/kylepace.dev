@@ -236,23 +236,17 @@ const statusLabel = { live: 'Live', beta: 'Beta', 'coming-soon': 'Coming soon' }
     margin-block: 0.625rem;
   }
 
-  /* A live App Store badge sits on the same row as the web link, centered beside it. */
-  .platform.store.live {
-    flex-basis: auto;
-    margin-block: 0;
-  }
-
   .badge {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
   }
 
-  /* Apple's badge at 48px tall (the minimum is 40px), drawn as is: no fill behind it,
-     so its rounded corners stay clean in dark mode. */
+  /* Apple's badge at 45px tall, the same height as the TestFlight badge (Apple's minimum
+     is 40px), drawn as is: no fill behind it, so its rounded corners stay clean in dark mode. */
   .badge img {
     display: block;
-    height: 3rem;
+    height: 2.8125rem;
     width: auto;
   }
 
