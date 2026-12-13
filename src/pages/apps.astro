@@ -226,6 +226,7 @@ const statusLabel = { live: 'Live', beta: 'Beta', 'coming-soon': 'Coming soon' }
     margin: var(--space-4) 0;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-2);
   }
 
@@ -233,6 +234,12 @@ const statusLabel = { live: 'Live', beta: 'Beta', 'coming-soon': 'Coming soon' }
   .platform.store {
     flex-basis: 100%;
     margin-block: 0.625rem;
+  }
+
+  /* A live App Store badge sits on the same row as the web link, centered beside it. */
+  .platform.store.live {
+    flex-basis: auto;
+    margin-block: 0;
   }
 
   .badge {
