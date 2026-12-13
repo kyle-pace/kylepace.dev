@@ -38,6 +38,19 @@ export const projectHref = (p: Pick<Project, 'slug' | 'url'>) => p.url ?? `https
 
 export const projects: Project[] = [
   {
+    slug: 'watch',
+    title: 'Video feed',
+    blurb: 'A YouTube homepage with only the channels I picked.',
+    summary:
+      'A YouTube homepage with only the channels I picked: 24/7 synthwave and lofi streams to put on, plus the newest videos from the music, cooking and coffee channels I actually watch. Each section has its own page, and everything plays right on the page.',
+    status: 'in-progress',
+    accent: 'coral',
+    started: 'December 2026',
+    repo: 'kyle-pace/video-feed',
+    imageAlt:
+      'Video feed in dark mode: links to Listen, Learn music, Cooking and Coffee above an On air row of live music streams, each with a red Live lamp.',
+  },
+  {
     slug: 'cooking-reference',
     title: 'Cooking Reference',
     blurb: 'How to cook well without a recipe, for home cooks.',

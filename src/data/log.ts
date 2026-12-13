@@ -28,6 +28,15 @@ export interface LogEntry {
 export const log: LogEntry[] = [
   {
     date: '2026-12-13',
+    about: 'watch',
+    text: 'New lab: Video feed, a YouTube homepage with only the channels I picked, from 24/7 synthwave and lofi streams to cooking and coffee.',
+    notes: [
+      'YouTube’s homepage is a firehose. I find channels I love, then lose them under whatever the algorithm wants me to watch next. So this is the homepage I actually want: no recommendations, no Shorts shelf, just the channels I picked, sorted by what I’m in the mood for. Music to put on while I work, music to learn from, cooking and coffee.',
+      'The live streams sit on top so the background music is one click away, and every section has its own page with everything new from its channels. It reads each channel’s public feed, so there’s no account and no API key, and nothing from YouTube loads until you press play. Next up: knowing which streams are really live, and keeping Shorts out.',
+    ],
+  },
+  {
+    date: '2026-12-13',
     about: 'recipe-search',
     text: 'Recipe Aha! is on the App Store for iPhone: search independent cooks’ recipes, free.',
     href: 'https://apps.apple.com/us/app/recipe-aha/id6846350106',
