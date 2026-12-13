@@ -27,6 +27,12 @@ export interface LogEntry {
 
 export const log: LogEntry[] = [
   {
+    date: '2026-12-13',
+    about: 'recipe-search',
+    text: 'Recipe Aha! is on the App Store for iPhone: search independent cooks’ recipes, free.',
+    href: 'https://apps.apple.com/us/app/recipe-aha/id6846350106',
+  },
+  {
     date: '2026-11-26',
     about: 'recipe-search',
     text: 'finDish has an Explore section for when you don’t know what to search for: World cuisine’s globe of 670 cuisines, plus shelves of recipes picked for the week.',
@@ -141,7 +147,7 @@ export const log: LogEntry[] = [
   {
     date: '2026-11-08',
     about: 'recipe-search',
-    text: 'Added Alton Brown, from his site and his YouTube channel.',
+    text: 'Added another cook, from their site and their YouTube channel.',
   },
   {
     date: '2026-11-08',
