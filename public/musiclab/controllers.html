@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controller maps</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="maps.css">
+</head>
+<body data-page="controllers">
+<header class="band">
+ <div class="wrap">
+  <h1>Controller maps</h1>
+  <p class="lede">Tap a control to see what it does and how to use it with Live. Every function was checked against Ableton's Push 2 manual and Novation's Launchkey Mini 25 MK4 guide, Dec 2026.</p>
+ </div>
+</header>
+<section class="band" id="map">
+ <div class="wrap">
+  <div class="tabs" id="mtabs" role="group" aria-label="Choose a controller">
+   <button data-d="push">Push 2</button><button data-d="lk">Launchkey Mini MK4 25</button>
+  </div>
+  <div class="mapw">
+   <div>
+    <div class="devsc"><div class="dev" id="dev"></div></div>
+    <p class="dnote" id="dnote"></p>
+    <div class="xchips" id="chips"></div>
+   </div>
+   <aside class="info">
+    <input id="mq" type="search" placeholder="Find a control, like Quantize" aria-label="Find a control">
+    <div class="found" id="found"></div>
+    <div id="minfo" aria-live="polite"></div>
+   </aside>
+  </div>
+ </div>
+</section>
+<footer class="band"><div class="wrap">Something wrong or missing? Ask in the Music Lerning project and Claude will fix it. For the Live screen and everyday recipes, see the <a href="live.html">Live guide</a>.</div></footer>
+<script src="site.js"></script>
+<script src="maps.js"></script>
+</body>
+</html>
