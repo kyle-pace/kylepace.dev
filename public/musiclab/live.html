@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live guide</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="maps.css">
+</head>
+<body data-page="live">
+<header class="band">
+ <div class="wrap">
+  <h1>Live guide</h1>
+  <p class="lede">Where things are in Live 12, and step-by-step recipes for everyday jobs. Each one links to the matching chapter of Ableton's Live 12 manual.</p>
+ </div>
+</header>
+<section class="band" id="map">
+ <div class="wrap">
+  <div class="sh"><h2>The Live 12 screen</h2><p>Tap an area to see what it is and how to show it. Tip: in Live itself, press ? and hover anything.</p></div>
+  <div class="tabs hide" id="mtabs"><button data-d="live">Live 12 screen</button></div>
+  <div class="mapw">
+   <div>
+    <div class="devsc"><div class="dev" id="dev"></div></div>
+    <p class="dnote" id="dnote"></p>
+    <div class="xchips" id="chips"></div>
+   </div>
+   <aside class="info">
+    <input id="mq" type="search" placeholder="Find a control, like Quantize" aria-label="Find a control">
+    <div class="found" id="found"></div>
+    <div id="minfo" aria-live="polite"></div>
+   </aside>
+  </div>
+ </div>
+</section>
+<section class="band alt" id="flows">
+ <div class="wrap">
+  <div class="sh"><h2>Workflows</h2><p>How-tos, not songs: the notes and sounds are yours.</p></div>
+  <input id="fq" type="search" placeholder="Filter recipes, like export" aria-label="Filter recipes" style="margin-bottom:16px;background:var(--bg);color:var(--ink);border-color:var(--line)">
+  <div class="grid" id="fl"></div>
+  <p class="none hide" id="fnone">No recipe matches that.</p>
+ </div>
+</section>
+<footer class="band"><div class="wrap">Something wrong or missing? Ask in the Music Lerning project and Claude will fix it. Button-by-button help for your gear is on <a href="controllers.html">Controller maps</a>.</div></footer>
+<script src="site.js"></script>
+<script src="maps.js"></script>
+<script>
+{
+const LM="https://www.ableton.com/en/live-manual/12/";
+const F=[
+{h:"Start a new idea",m:"2 min",l:["<kbd>Cmd N</kbd> for a new Set.","Set the tempo: click the number in the Control Bar and type, or click Tap in time.","<kbd>Cmd Shift T</kbd> adds a MIDI track.","In the Browser, open Instruments and double-click Drift, or drag it onto the track.","Select the track and play the Launchkey."],tip:"On Push: Add Track, then Browse to pick the instrument.",a:"working-with-instruments-and-effects/",an:"Instruments and Effects"},
+{h:"Record a loop in Session View",m:"2 min",l:["Arm the track with its record button, or press <kbd>C</kbd>.","Click the round record button in an empty clip slot. Recording starts at the next bar.","Play. Click the clip's play triangle when you're done: recording stops and the loop plays.","To add more on top of a playing MIDI clip, press Session Record in the Control Bar."],tip:"Push: Record does the same. Launchkey: Record starts Session Record in Session View.",a:"recording-new-clips/",an:"Recording New Clips"},
+{h:"Keep what you just played",m:"10 sec",l:["Play freely on an armed or selected track. No recording needed.","Press <kbd>Cmd Shift C</kbd>, or the Capture MIDI button in the Control Bar.","Live makes a clip of what you just played."],tip:"Launchkey: Shift + Record. Push 2 has no Capture button.",a:"recording-new-clips/",an:"Recording New Clips"},
+{h:"Draw notes by hand",m:"3 min",l:["Select an empty clip slot (Session) or a stretch of time (Arrangement).","<kbd>Cmd Shift M</kbd> inserts an empty MIDI clip.","Double-click the clip to open it in Clip View.","Press <kbd>B</kbd> for Draw Mode and click in the grid to add notes. <kbd>B</kbd> again to go back."],tip:"Placing your own chord tones by hand is good practice for seeing chords.",a:"editing-midi/",an:"Editing MIDI"},
+{h:"Tighten the timing",m:"1 min",l:["Open the clip and select some notes, or select none for the whole clip.","<kbd>Cmd U</kbd> quantizes.","<kbd>Cmd Shift U</kbd> opens Quantize settings: pick the grid and lower the Amount to keep some feel.","For swing, drag a groove from the Browser's Grooves onto the clip, then adjust it in the Groove Pool (<kbd>Cmd Option 6</kbd>)."],tip:"Push: the Quantize button. Hold it for settings.",a:"using-grooves/",an:"Using Grooves"},
+{h:"Add and compare an effect",m:"2 min",l:["Open Audio Effects in the Browser.","Drag an effect onto the track, or select the track and double-click the effect.","In Device View (<kbd>Cmd Option 4</kbd>) sound flows left to right through the devices.","The round button in a device's title bar turns it on and off, so you can compare."],tip:"Push: Add Device. Launchkey: Plugin encoder mode puts the knobs on the device.",a:"working-with-instruments-and-effects/",an:"Instruments and Effects"},
+{h:"Share one reverb with sends",m:"3 min",l:["<kbd>Cmd Option T</kbd> adds a Return track.","Drop Reverb on the Return and set its Dry/Wet to 100%.","On any track, turn up the matching Send knob in the Mixer.","Can't see Sends? Show the Mixer with <kbd>Cmd Option M</kbd>."],tip:"One shared reverb makes parts sound like they're in the same room.",a:"mixing/",an:"Mixing"},
+{h:"Turn loops into a song",m:"10 min",l:["Build a few scenes (rows) in Session View: intro, main loop, breakdown.","Press the Arrangement Record button in the Control Bar, or <kbd>F9</kbd>.","Launch the scenes in the order you want, as it plays.","Stop and press <kbd>Tab</kbd>: your run is laid out in the Arrangement, ready to edit."],tip:"If an Arrangement track looks greyed out, press Back to Arrangement (<kbd>F10</kbd>).",a:"arrangement-view/",an:"Arrangement View"},
+{h:"Automate a knob over time",m:"5 min",l:["In Arrangement View, press <kbd>A</kbd> for Automation Mode.","Click the knob or slider you want; its lane shows on the track.","Click in the lane to add points, or press <kbd>B</kbd> and draw.","Or turn on Automation Arm in the Control Bar and move the knob while recording."],tip:"A slow filter sweep over 8 bars is the classic first one to try.",a:"automation/",an:"Automation"},
+{h:"Export a track to listen to",m:"2 min",l:["In Arrangement View, select the part to export.","<kbd>Cmd Shift R</kbd> opens Export Audio/Video.","Keep the rendered track on Main, choose WAV, and export."],tip:"Listen on headphones, your phone and in the car. Each tells you something.",a:"managing-files-and-sets/",an:"Managing Files and Sets"},
+{h:"Save without losing samples",m:"1 min",l:["<kbd>Cmd S</kbd> saves the Set.","File menu, Collect All and Save copies every sample the Set uses into its project folder.","Do that before moving or backing up a project."],tip:"Name versions as you go: idea, idea 2, idea final.",a:"managing-files-and-sets/",an:"Managing Files and Sets"},
+{h:"Find a sound fast",m:"1 min",l:["<kbd>Cmd F</kbd> jumps to Browser search. Type a word, like rhodes or tape.","Arrow keys move through results; click to preview.","Double-click to load onto the selected track.","Use the Browser's filters and tags to narrow by sound type."],tip:"Push: Browse, then turn the encoders to scroll.",a:"working-with-the-browser/",an:"Working with the Browser"},
+{h:"What is this thing?",m:"10 sec",l:["Press <kbd>?</kbd> to show the Info View, bottom left.","Hover over anything: the Info View names it and says what it does.","<kbd>Cmd Option 7</kbd> opens the Learn View with built-in lessons.","Right-click almost anything for more options."],tip:"The map above shows where each area of the window is.",a:"first-steps/",an:"First Steps"}
+];
+const fl=document.getElementById("fl"),fq=document.getElementById("fq"),none=document.getElementById("fnone");
+fl.innerHTML=F.map(c=>`<article class="card"><h3>${c.h}</h3><div class="meta">Live 12 · ${c.m}</div><ol>${c.l.map(x=>`<li>${x}</li>`).join("")}</ol><p class="tip">${c.tip}</p><p class="tip"><a href="${LM}${c.a}">Live manual: ${c.an}</a></p></article>`).join("");
+fq.addEventListener("input",()=>{const v=fq.value.trim().toLowerCase();let n=0;for(const c of fl.children){const ok=!v||c.textContent.toLowerCase().includes(v);c.classList.toggle("hide",!ok);if(ok)n++}none.classList.toggle("hide",n>0)});
+}
+</script>
+</body>
+</html>

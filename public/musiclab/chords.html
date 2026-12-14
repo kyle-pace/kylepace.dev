@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chords</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="chords">
+<div class="bar" id="bar"></div>
+<header class="band"><div class="wrap">
+<h1>Chords</h1>
+<p class="lede">See any chord on the keys, find the chords that live in a key, and learn how voicings work.</p>
+
+</div></header>
+<main id="main"><section class="band"><div class="wrap two">
+<div class="finder" id="finder"><h2>Chord finder</h2>
+<div class="row" id="roots" role="group" aria-label="Root note"></div>
+<div class="row" id="types" role="group" aria-label="Chord type"></div>
+<svg id="kb" class="kb" viewBox="0 0 630 150" role="img" aria-label="Piano keyboard showing the chord"></svg>
+<div class="out" aria-live="polite"><b id="cn">C major</b><span class="notes" id="cnotes">C E G</span><span id="cf">R 3 5</span></div>
+<div class="row" style="margin-top:10px"><button id="inv">Next inversion</button><button id="pos" disabled>Root position</button></div>
+<p class="hint">Root in peach, other chord tones in pink. Tap a key to set the root. Spelling is simplified.</p></div>
+<div class="finder"><h2>Chords in a key</h2>
+<div class="row"><select id="kroot" aria-label="Key"></select><select id="kscale" aria-label="Scale"></select></div>
+<div class="row"><button id="sev" aria-pressed="false">Show as 7th chords</button></div>
+<div class="dia" id="dia"></div>
+<p class="hint">These are the chords built from that scale. Tap one to see it on the keyboard. Which ones you use, and in what order, is up to you.</p></div>
+</div></section></main>
+<footer class="band"><div class="wrap">Music lab. A reference, not homework: daily practice lives in the <a href="https://claude.ai/artifact/89TXbXMq2PXuX2imDtJjVs">plan</a>. Button combos checked against Ableton and Novation manuals, Dec 2026.</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
