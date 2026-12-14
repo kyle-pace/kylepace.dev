@@ -309,7 +309,8 @@ if(page=='index'){
  const fmt=t0.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
  const $=id=>document.getElementById(id);
  $('when').textContent=diff<0?`${fmt}. Week 1 starts Monday, December 14. Here's a preview.`:diff>=56?`${fmt}. All 8 weeks done. Keep the daily habit going.`:`${fmt} · Week ${wi+1}, day ${di+1}: ${w[0]}`;
- $('tasks').innerHTML=[["4 min","Technique",w[2],""],["8 min","Method or piece",w[3],""],["3 min","Chords",w[4],'<a href="chords.html#ladder">Open the chord lessons</a>']].map(t=>`<div class="task"><span class="mins">${t[0]}</span><div><b>${t[1]}</b><span>${t[2]}</span>${t[3]?'<br>'+t[3]:''}</div></div>`).join('');
+ const prev=LOG.filter(e=>e.date<ymd(t0)&&e.next).sort((x,y)=>x.date<y.date?1:-1)[0];
+ $('tasks').innerHTML=(prev?`<div class="task"><span class="mins">Next</span><div><b>From your last session</b><span>${esc(prev.next)}</span></div></div>`:'')+[["4 min","Technique",w[2],""],["8 min","Method or piece",w[3],""],["3 min","Chords",w[4],'<a href="chords.html#ladder">Open the chord lessons</a>']].map(t=>`<div class="task"><span class="mins">${t[0]}</span><div><b>${t[1]}</b><span>${t[2]}</span>${t[3]?'<br>'+t[3]:''}</div></div>`).join('');
  const dow=t0.getDay();
  $('beat').textContent=w[5]+'.';
  $('beatwhen').textContent=(dow===0||dow===6)?'Today or tomorrow, 45 to 60 minutes':'This weekend, 45 to 60 minutes';
