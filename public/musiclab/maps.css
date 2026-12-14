@@ -121,7 +121,7 @@ body[data-page=controllers] .lede,body[data-page=live] .lede{font-size:15px;marg
 .dev.live .cb,.dev.arr .cb{background:#2e2e2e;border-color:#1b1b1b;color:#e4e4e4;font:600 var(--f)/1.1 Inter,system-ui,sans-serif;border-radius:3px;padding:2px 4px}
 .dev .lv{background:#242424;border:1px solid #101010;border-radius:3px;padding:0;display:block;text-align:start;font:500 var(--f)/1.25 Inter,system-ui,sans-serif;color:#d6d6d6}
 .dev.live button:hover,.dev.arr button:hover{background-color:#303030}
-.lbl{position:absolute;z-index:3;left:6px;top:6px;background:var(--peach);color:#1b1b1b;font:700 var(--f)/1.2 Inter,system-ui,sans-serif;padding:2px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.45);white-space:nowrap}
+.lvb{position:absolute;z-index:3;left:6px;top:6px;background:var(--peach);color:#1b1b1b;font:700 var(--f)/1.2 Inter,system-ui,sans-serif;padding:2px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.45);white-space:nowrap}
 .dev .lv i,.dev .lv b,.dev .lv u,.dev .lv s,.dev .lv em{font-style:normal;text-decoration:none}
 .bw{position:absolute;inset:0;display:grid;grid-template-columns:44% 56%}
 .bs,.bc{display:flex;flex-direction:column;gap:2px;padding:36px 6px 6px;overflow:hidden}

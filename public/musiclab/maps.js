@@ -175,7 +175,7 @@ function lvMock(t){
 function inner(it){
  const t=it.n;
  switch(it.k){
- case"lv":return`<span class="lbl">${{"Scenes and Main track":"Scenes","Arrangement mixer":"Mixer","Ruler and loop brace":"Ruler"}[t]||t}</span>${lvMock(t)}`;
+ case"lv":return`<span class="lvb">${{"Scenes and Main track":"Scenes","Arrangement mixer":"Mixer","Ruler and loop brace":"Ruler"}[t]||t}</span>${lvMock(t)}`;
  case"grp":return"<i></i>".repeat(8);
  case"r8":return t.startsWith("Lower")?TC.concat(["","","",""]).map(c=>`<i style="${c?`background:${c}`:""}"></i>`).join(""):"<i class='w8'></i>".repeat(8);
  case"col":return`<span class="g" style="grid-template-rows:repeat(8,1fr)">${["1/4","1/4t","1/8","1/8t","1/16","1/16t","1/32","1/32t"].map((x,i)=>`<i${i==4?" class='lit'":""}>${x}</i>`).join("")}</span>`;
