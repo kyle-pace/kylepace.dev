@@ -269,45 +269,60 @@ if(fEl){
  $('kscale').addEventListener('change',e=>{key.s=e.target.value;dia()});
  $('sev').addEventListener('click',e=>{e.currentTarget.setAttribute('aria-pressed',e.currentTarget.getAttribute('aria-pressed')!='true');dia()});
  $('dia').addEventListener('click',e=>{const x=e.target.closest('button');if(x){st.r=+x.dataset.r;st.t=+x.dataset.t;st.inv=0;draw();fEl.scrollIntoView({block:'nearest'})}});
+
+ const L=[
+ ['1','What a chord is','A chord is three or more notes played together. The simplest kind, a triad, is "play one, skip one, play one, skip one, play one" on the white keys.',[[0,0]],'Right hand fingers 1, 3 and 5 (thumb, middle, pinky) on C, E and G.','Play it, let go, play it again. 10 times without looking.'],
+ ['2','Your first three: C, F and G major','Keep the same 1-3-5 hand shape and move it to start on F, then on G. All white keys.',[[0,0],[5,0],[7,0]],'Right hand 1-3-5. Left hand 5-3-1 (pinky on the bottom note).','Move between them slowly. Keep the shape stiff and let the arm move.'],
+ ['3','Three minor chords: A, D and E minor','Same skip-a-key shape, starting on A, D and E. Still all white keys, but they sound softer and sadder.',[[9,1],[2,1],[4,1]],'Right hand 1-3-5 again.','Play C major then A minor and listen for the change in mood.'],
+ ['4','Major vs minor','The only difference is the middle note: one key lower (often a black key) makes major into minor.',[[0,0],[0,1],[7,0],[7,1]],'Keep fingers 1 and 5 still; only finger 3 moves down one key.','Switch C to C minor and back, then G to G minor. Hear the colour change.'],
+ ['5','Inversions: move less','Take the bottom note and put it on top. Same chord, different shape, and often closer to the next chord.',[[0,0],[5,0]],'Root position 1-3-5. First inversion 1-2-5. Second inversion 1-3-5.','Use Next inversion in the finder above. Find the F major shape that is closest to your C major hand.'],
+ ['6','Seventh chords','Add one more skip on top: a fourth note. These are the soft, jazzy sounds in lofi.',[[0,5],[9,6],[2,6],[7,7]],'Right hand 1-2-3-5 for four notes.','Play each one slowly and name its notes out loud.'],
+ ['7','Both hands','Left hand plays just the bottom note of the chord (the root), low down. Right hand plays the chord.',[[0,0],[5,0],[7,0],[9,1]],'Left hand finger 5 on the root, an octave or two lower.','Play the left note first, then the chord. Then together.']
+ ];
+ const lad=$('ladder');
+ if(lad){lad.innerHTML=L.map(l=>`<article class="card lesson" id="lesson-${l[0]}"><span class="st">Lesson ${l[0]}</span><h3>${l[1]}</h3><p>${l[2]}</p><div class="row">${l[3].map(c=>`<button class="chordbtn" data-r="${c[0]}" data-t="${c[1]}">${roots[c[0]]}${nm(c[1])}</button>`).join('')}</div><ol><li><b>Fingers:</b> ${l[4]}</li><li><b>Practice:</b> ${l[5]}</li></ol></article>`).join('');
+  lad.addEventListener('click',e=>{const x=e.target.closest('.chordbtn');if(x){st.r=+x.dataset.r;st.t=+x.dataset.t;st.inv=0;draw();fEl.scrollIntoView({behavior:'smooth',block:'start'})}});}
  draw();dia();
 }
 
 if(page=='index'){
  const W=[
-["Wake the hands up","Dec 14 to 20","C and G five-finger patterns","Find your home Method segment: skim Level 1, stop where it takes 2 to 3 tries. Take the Beginner SASR once this week.","Cmaj7, Am7, Dm7, G7","Learn your tools 1: Launchkey firmware and setup, Learn Push 2 (Overview, Navigate and Browse, Step sequencing, Playing drums), Ableton Learn Beats course"],
-["Your first lofi loop","Dec 21 to 27","G major scale","Method in your home segment, plus Path of the Wind in Learn mode","Lofi 1: Fmaj7, Em7, Dm7, Cmaj7","Learn your tools 2: Learn Push 2 (Play melodies, Play chords, Note Mode), Launchkey MK4 Chord Map and arp. Record Lofi 1 into Electric."],
-["Smooth moves","Dec 28 to Jan 3","Chord inversion exercises","Method, plus Path of the Wind in Play mode for a score","ii V I: Dm9, G13, Cmaj9","Learn your tools 3: Learn Push 2 (Sampling, Slicing, Session View), Learning Music chords and basslines, Rachel K Collier's Launchkey walkthrough"],
-["Mix and synths","Jan 4 to 10","F major scale","Method, plus One Summer's Day. Retake the SASR once.","Anime: Fmaj7, G, Em7, Am7","Learn your tools 4: Learn Push 2 (Mixing, Automation, Sidechaining), Learning Synths. Add bass and the lofi chain to your loop."],
+["Wake the hands up","Dec 14 to 20","C and G five-finger patterns","Find your home Method segment: skim Level 1, stop where it takes 2 to 3 tries. Take the Beginner SASR once this week.","Lessons 1 and 2: C, F and G major","Learn your tools 1: Launchkey firmware and setup, Learn Push 2 (Overview, Navigate and Browse, Step sequencing, Playing drums), Ableton Learn Beats course"],
+["Your first lofi loop","Dec 21 to 27","G major scale","Method in your home segment, plus Path of the Wind in Learn mode","Lessons 3 and 4: A, D and E minor, then major vs minor","Learn your tools 2: Learn Push 2 (Play melodies, Play chords, Note Mode), Launchkey MK4 Chord Map and arp. Record Lofi 1 into Electric."],
+["Smooth moves","Dec 28 to Jan 3","Chord inversion exercises","Method, plus Path of the Wind in Play mode for a score","Lesson 5: inversions, so your hand barely moves","Learn your tools 3: Learn Push 2 (Sampling, Slicing, Session View), Learning Music chords and basslines, Rachel K Collier's Launchkey walkthrough"],
+["Mix and synths","Jan 4 to 10","F major scale","Method, plus One Summer's Day. Retake the SASR once.","Lessons 6 and 7: 7th chords, then both hands","Learn your tools 4: Learn Push 2 (Mixing, Automation, Sidechaining), Learning Synths. Add bass and the lofi chain to your loop."],
 ["First track","Jan 11 to 17","A minor scale and arpeggio","Method, plus start Merry-Go-Round of Life (easy)","Review Lofi 1 and the anime progression","Arrange your lofi loop to about 1:30 and export. Your first lofi track."],
 ["Night drives","Jan 18 to 24","Arpeggio exercises","Method, plus Merry-Go-Round in small chunks","Synthwave 1: Am, F, C, G","Drift pad and drums at 100 BPM, with a gated snare"],
 ["Pump and polish","Jan 25 to 31","E minor scale","Method, plus Merry-Go-Round hands together, with pedal","Just the Two of Us: Abmaj7, G7, Cm7, Bbm7 Eb7","Arpeggiated pluck, Wavetable bass, sidechain pump, balance levels"],
 ["Finish","Feb 1 to 7","Your choice","Retake the SASR. Play your best piece in Play mode and record it.","Every progression in a new key","Finish and export your synthwave track"]
  ];
- const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],KEY="pbp-v1";
- let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}};
+
+ const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+ const LOG=(window.PRACTICE_LOG||[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.date));
+ const byDate={};for(const e of LOG)byDate[e.date]=e;
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+ const pd=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
+ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),st0=new Date(2026,11,14);
- const diff=Math.round((t0-st0)/864e5),wi=diff<0?0:Math.min(7,Math.floor(diff/7)),di=diff<0?-1:diff%7;
- const todayId=diff>=0&&diff<56?`w${wi}d${di}`:null,w=W[wi];
+ const diff=Math.round((t0-st0)/864e5),wi=diff<0?0:Math.min(7,Math.floor(diff/7)),di=diff<0?-1:diff%7,w=W[wi];
+ const dayDate=(i,j)=>new Date(2026,11,14+i*7+j);
  const fmt=t0.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
  const $=id=>document.getElementById(id);
  $('when').textContent=diff<0?`${fmt}. Week 1 starts Monday, December 14. Here's a preview.`:diff>=56?`${fmt}. All 8 weeks done. Keep the daily habit going.`:`${fmt} · Week ${wi+1}, day ${di+1}: ${w[0]}`;
- $('tasks').innerHTML=[["4 min","Technique",w[2],""],["8 min","Method or piece",w[3],""],["3 min","Chords",w[4],'<a href="chords.html">Look them up in the chord finder</a>']].map(t=>`<div class="task"><span class="mins">${t[0]}</span><div><b>${t[1]}</b><span>${t[2]}</span>${t[3]?'<br>'+t[3]:''}</div></div>`).join('');
+ $('tasks').innerHTML=[["4 min","Technique",w[2],""],["8 min","Method or piece",w[3],""],["3 min","Chords",w[4],'<a href="chords.html#ladder">Open the chord lessons</a>']].map(t=>`<div class="task"><span class="mins">${t[0]}</span><div><b>${t[1]}</b><span>${t[2]}</span>${t[3]?'<br>'+t[3]:''}</div></div>`).join('');
  const dow=t0.getDay();
  $('beat').textContent=w[5]+'.';
  $('beatwhen').textContent=(dow===0||dow===6)?'Today or tomorrow, 45 to 60 minutes':'This weekend, 45 to 60 minutes';
- const tb=$('todayBox');
- if(!todayId){tb.disabled=true;$('todayLbl').textContent=diff<0?'Tick boxes start Monday':'All 8 weeks done'}
- const strip=i=>DN.map((d,j)=>{const id=`w${i}d${j}`;return `<label class="${i==wi&&j==di?'is-today':''}"><input type="checkbox" data-id="${id}" aria-label="Week ${i+1} ${d}"${done[id]?' checked':''}>${d.slice(0,2)}</label>`}).join('');
- $('strip').innerHTML=strip(wi);
- $('weeks').innerHTML=W.map((x,i)=>{const n=DN.filter((d,j)=>done[`w${i}d${j}`]).length;return `<details class="wk${i==wi?' cur':''}"${i==wi?' open':''}><summary><span class="n">${i+1}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="c" data-c="${i}">${n} of 7</span></summary><div class="wkb"><dl><dt>Technique</dt><dd>${x[2]}</dd><dt>Method or piece</dt><dd>${x[3]}</dd><dt>Chords</dt><dd>${x[4]}</dd><dt>Weekend session</dt><dd>${x[5]}</dd></dl><div class="strip">${strip(i)}</div></div></details>`}).join('');
- function upd(){const n=Object.values(done).filter(Boolean).length;$('fill').style.width=(n/56*100)+'%';$('count').textContent=n+' of 56 days';
-  for(const c of document.querySelectorAll('input[data-id]'))c.checked=!!done[c.dataset.id];
-  for(const c of document.querySelectorAll('[data-c]')){const i=+c.dataset.c;c.textContent=DN.filter((d,j)=>done[`w${i}d${j}`]).length+' of 7'}
-  if(todayId)tb.checked=!!done[todayId];
-  const wk=DN.filter((d,j)=>done[`w${wi}d${j}`]).length;$('wkcount').textContent=`${wk} of 7 this week`}
- document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.id){done[t.dataset.id]=t.checked;save();upd()}});
- tb.addEventListener('change',()=>{if(!todayId)return;done[todayId]=tb.checked;save();upd()});
- upd();
+ const te=byDate[ymd(t0)];
+ $('todaynote').innerHTML=te?`<b>Logged today.</b> ${esc(te.note||(te.did||[]).join('. '))}`:'<b>Not logged yet.</b> When you\'re done, tell Claude in the Music Lerning project what you worked on, and it will add it here.';
+ const strip=i=>DN.map((d,j)=>{const dt=dayDate(i,j),e=byDate[ymd(dt)],isT=i==wi&&j==di;return `<span class="day${e?' on':''}${isT?' is-today':''}" title="${esc(d+(e?': '+(e.did||[]).join(', '):''))}"><i aria-hidden="true">${e?'✓':''}</i>${d.slice(0,2)}<span class="vh">${e?' practised':' no entry'}</span></span>`}).join('');
+ const cnt=i=>DN.filter((d,j)=>byDate[ymd(dayDate(i,j))]).length;
+ $('strip').innerHTML=strip(wi);$('wkcount').textContent=`${cnt(wi)} of 7 this week`;
+ const inPlan=LOG.filter(e=>{const d=Math.round((pd(e.date)-st0)/864e5);return d>=0&&d<56}).length;
+ $('fill').style.width=(inPlan/56*100)+'%';$('count').textContent=inPlan+' of 56 days';
+ const entry=e=>`<article class="jr"><div class="jd">${esc(pd(e.date).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}${e.mins?` · ${esc(e.mins)} min`:''}</div><div>${(e.did||[]).length?`<ul>${e.did.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}</div></article>`;
+ $('weeks').innerHTML=W.map((x,i)=>{const es=DN.map((d,j)=>byDate[ymd(dayDate(i,j))]).filter(Boolean);return `<details class="wk${i==wi?' cur':''}"${i==wi?' open':''}><summary><span class="n">${i+1}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="c">${es.length} of 7</span></summary><div class="wkb"><dl><dt>Technique</dt><dd>${x[2]}</dd><dt>Method or piece</dt><dd>${x[3]}</dd><dt>Chords</dt><dd>${x[4]}</dd><dt>Weekend session</dt><dd>${x[5]}</dd></dl><div class="strip">${strip(i)}</div>${es.length?`<div class="jlist">${es.map(entry).join('')}</div>`:''}</div></details>`}).join('');
+ const recent=LOG.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,10);
+ $('journal').innerHTML=recent.length?recent.map(entry).join(''):'<p class="none">No entries yet. Tell Claude what you practised and it shows up here.</p>';
 }
 }
