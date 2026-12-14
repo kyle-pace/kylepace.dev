@@ -27,6 +27,12 @@ export interface LogEntry {
 
 export const log: LogEntry[] = [
   {
+    date: '2026-12-14',
+    about: 'seattle-grocery-deals',
+    text: 'Seattle Grocery Deals is on the App Store for iPhone and iPad: the week’s Seattle grocery sales, sorted, free.',
+    href: 'https://apps.apple.com/us/app/seattle-grocery-deals/id6827391435',
+  },
+  {
     date: '2026-12-13',
     about: 'watch',
     text: 'New lab: Video feed, a YouTube homepage with only the channels I picked, from 24/7 synthwave and lofi streams to cooking and coffee.',
