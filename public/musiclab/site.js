@@ -211,7 +211,7 @@ if(q&&page!='browse')q.addEventListener('input',filter);
 
 if(page=='browse'){
  const tl=p=>{const n=(D[p[0]]||[]).reduce((a,s)=>a+(s.c||s.keys||s.terms||s.shelf||[]).length,0);return `<a class="tile" href="${p[1]}"><b>${p[2]}</b><span>${p[3]}</span><em>${n?n+' entries':'Interactive'}</em></a>`};
- document.getElementById('tiles').innerHTML=`<p class="grp">Start</p><div class="tiles">${tl(PAGES[0])}</div>`+GROUPS.map(g=>`<p class="grp">${g}</p><div class="tiles">${PAGES.filter(p=>p[4]==g&&p[0]!='browse').map(tl).join('')}</div>`).join('');
+ document.getElementById('tiles').innerHTML=`<p class="glbl">Start</p><div class="tiles">${tl(PAGES[0])}</div>`+GROUPS.map(g=>`<p class="glbl">${g}</p><div class="tiles">${PAGES.filter(p=>p[4]==g&&p[0]!='browse').map(tl).join('')}</div>`).join('');
  const all=[];for(const p of PAGES)for(const s of D[p[0]]||[]){for(const c of s.c||[])all.push([c.h,p,slug(c.h),c.h+' '+c.m+' '+c.l.join(' ')+' '+(c.tip||'')]);for(const k of s.keys||[])all.push([k[0]+': '+k[1],p,'',k.join(' ')]);for(const t of s.terms||[])all.push([t[0],p,slug(t[0]),t.join(' ')]);for(const x of s.shelf||[])all.push([x[1],p,'',x[1]+' '+x[2]])}
  const hits=document.getElementById('hits'),hb=document.getElementById('hitsband');
  q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();hb.classList.toggle('hide',!v);if(!v)return;

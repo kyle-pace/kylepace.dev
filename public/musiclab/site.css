@@ -73,7 +73,7 @@ kbd{font:600 14px system-ui,sans-serif;background:var(--card);border:1px solid v
 .tag{display:inline-block;font-size:14px;font-weight:700;border-radius:6px;padding:0 8px;margin-bottom:6px;background:var(--peach);color:#1b1b1b}
 .tile .tag{color:#1b1b1b}
 .tag.later,.tile .tag.later{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.grp{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:28px 0 4px}
+.glbl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:28px 0 4px}
 .terms{max-width:760px}
 .term{border-bottom:1px solid var(--line);padding:12px 0}
 .term b{font-size:18px}
