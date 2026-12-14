@@ -4,18 +4,40 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Music lab</title>
+<title>My path</title>
 <link rel="stylesheet" href="site.css">
 </head>
 <body data-page="index">
-<div class="bar" id="bar"></div>
 <header class="band"><div class="wrap">
-<h1>Music lab</h1>
-<p class="lede">Quick recipes for the desk. Look it up, try it on the gear, close the tab. Pick a page or search everything.</p>
-<div class="tools"><input id="q" type="search" placeholder="Search everything" aria-label="Search everything"><a href="https://claude.ai/artifact/89TXbXMq2PXuX2imDtJjVs">Open the practice plan</a></div>
+<h1>My path</h1>
+<p class="lede">Fifteen minutes a day, one weekend session. Five minutes still counts.</p>
+
 </div></header>
-<main id="main"><section class="band hide" id="hitsband"><div class="wrap"><div class="sh"><h2>Results</h2></div><div class="hits" id="hits"></div></div></section><section class="band"><div class="wrap"><div class="tiles" id="tiles"></div></div></section></main>
-<footer class="band"><div class="wrap">Music lab. A reference, not homework: daily practice lives in the <a href="https://claude.ai/artifact/89TXbXMq2PXuX2imDtJjVs">plan</a>. Button combos checked against Ableton and Novation manuals, Dec 2026.</div></footer>
+<main id="main"><section class="band"><div class="wrap pathgrid">
+<div>
+<div class="today" aria-live="polite">
+<div class="when" id="when">Today</div>
+<h2>Today: 15 minutes on the FP-10</h2>
+<div id="tasks"></div>
+<label class="done" for="todayBox"><input type="checkbox" id="todayBox"><span id="todayLbl">I practised today</span></label>
+<p class="small">Short on time or energy? Open Piano Marvel and play for 5 minutes. Tick the box anyway.</p>
+</div>
+</div>
+<aside class="rail">
+<div><h3>This week</h3><div class="prog"><span id="wkcount">0 of 7 this week</span></div><div class="strip" id="strip"></div></div>
+<div><h3>Weekend session</h3><p class="small" id="beatwhen" style="margin:0 0 4px"></p><p id="beat"></p></div>
+<div><h3>Whole plan</h3><div class="prog"><div class="meter"><i id="fill"></i></div><span id="count">0 of 56 days</span></div></div>
+</aside>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="sh"><h2>The 8 weeks</h2><p>Starts Monday, December 14. If a week slips, repeat it instead of rushing. Ticks are saved in this browser.</p></div>
+<div id="weeks"></div>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="sh"><h2>The rules</h2></div>
+<ol class="rules"><li><b>Every day:</b> 15 minutes of Piano Marvel. Five minutes still counts.</li><li><b>Once a weekend:</b> one session in Ableton, 45 to 60 minutes. Weeks 1 to 4 learn the tools, weeks 5 to 8 make tracks.</li><li><b>Nothing else, for now.</b> Extras wait on the <a href="shelf.html">Resources</a> page under Later.</li></ol>
+</div></section></main>
+<footer class="band"><div class="wrap">Music lab. A reference, not homework: daily practice lives in <a href="index.html">My path</a>. Button combos checked against Ableton and Novation manuals, Dec 2026.</div></footer>
 <script src="site.js"></script>
 </body>
 </html>

@@ -1,18 +1,19 @@
 {
 const PAGES=[
-['index','index.html','Home','Start here and search everything.'],
-['chords','chords.html','Chords','Chord finder, chords in a key, voicings.'],
-['controllers','controllers.html','Controller maps','Tap any button on Push 2 or the Launchkey to learn it.'],
-['push','push.html','Push 2','Loops, kits, step sequencing, playing in key.'],
-['launchkey','launchkey.html','Launchkey','Every Mini MK4 combo, scales, Chord Map, Arp.'],
-['live','live.html','Live guide','Clickable Live 12 screen map and step-by-step workflows.'],
-['ableton','ableton.html','Shortcuts','Live keyboard shortcuts and a few extra workflows.'],
-['instruments','instruments.html','Instruments','Live 12 Suite synths and samplers, plus synth basics.'],
-['effects','effects.html','Effects','What each device does and where to start.'],
-['recipes','recipes.html','Sound recipes','Lofi and synthwave techniques.'],
-['mixing','mixing.html','Mixing','Checks before you call a loop done.'],
-['glossary','glossary.html','Glossary','Plain-English music and production terms.'],
-['shelf','shelf.html','Shelf','Courses, manuals and channels, core and later.']
+['index','index.html','My path','Today\'s practice and your 8-week plan.','',''],
+['chords','chords.html','Chords','Chord finder, chords in a key, voicings.','Play','music'],
+['controllers','controllers.html','Controller maps','Tap any button on Push 2 or the Launchkey to learn it.','Gear','grid'],
+['push','push.html','Push 2','Loops, kits, step sequencing, playing in key.','Gear',''],
+['launchkey','launchkey.html','Launchkey','Every Mini MK4 combo, scales, Chord Map, Arp.','Gear',''],
+['live','live.html','Live guide','Clickable Live 12 screen map and step-by-step workflows.','Gear',''],
+['ableton','ableton.html','Shortcuts','Live keyboard shortcuts and extra workflows.','Gear',''],
+['instruments','instruments.html','Instruments','Synth basics and which Live synth for which job.','Sound','wave'],
+['effects','effects.html','Effects','What each device does and where to start.','Sound',''],
+['recipes','recipes.html','Sound recipes','Lofi and synthwave techniques.','Sound',''],
+['mixing','mixing.html','Mixing','Checks before you call a loop done.','Sound',''],
+['browse','browse.html','Browse and search','Every page, and search across all of them.','Reference','search'],
+['glossary','glossary.html','Glossary','Plain-English music and production terms.','Reference',''],
+['shelf','shelf.html','Resources','Courses, manuals and channels.','Reference','']
 ];
 const K=s=>s.split(' + ').map(x=>`<kbd>${x}</kbd>`).join(' + ');
 const D={
@@ -96,7 +97,7 @@ instruments:[
 {h:'Novation Play',m:'Plugin you installed',l:['Novation x Klevgrand synth.','Works with the Launchkey out of the box.'],tip:'Good for: quick playable presets.'}
 ]}],
 effects:[
-{t:'Effects, simply',d:'What each device does, a safe place to start and what to listen for. Filter by job.',chips:1,c:[
+{t:'All devices',d:'Filter by job with the buttons above.',chips:1,c:[
 {k:'Tone',h:'EQ Eight',m:'Tone shaper',l:['Turns frequency areas up or down.','Start: low cut around 100 to 150 Hz on anything not bass or kick.','For lofi softness: high cut around 6 to 10 kHz.'],tip:'<strong>Listen for:</strong> less mud, more room for bass.'},
 {k:'Tone',h:'Auto Filter',m:'Movement',l:['A filter you can sweep or wobble.','Low-pass and lower Frequency to darken.','Raise LFO amount for a slow sweep.'],tip:'<strong>Listen for:</strong> muffled-then-open builds.'},
 {k:'Character',h:'Saturator',m:'Warmth and grit',l:['Adds harmonics, like tape pushed a little.','Start: Analog Clip or Soft Sine, Drive 3 to 6 dB.','Lower Output so it\'s not just louder.'],tip:'<strong>Listen for:</strong> fuller, not distorted.'},
@@ -117,7 +118,7 @@ effects:[
 {k:'Utility',h:'Utility',m:'The quiet helper',l:['Gain without changing tone.','Width 0% for mono checks; Bass Mono for low end.'],tip:'<strong>Listen for:</strong> nothing. It\'s control.'}
 ]}],
 recipes:[
-{t:'Sound recipes',d:'Techniques for a lofi or synthwave sound. How-tos, not songs: the notes and chords are yours.',chips:1,c:[
+{t:'All recipes',d:'Filter by style with the buttons above.',chips:1,c:[
 {k:'Lofi',h:'Dusty lofi keys',m:'Lofi · 10 min',l:['Electric, or any soft piano.','EQ Eight high cut around 7 kHz.','Saturator, light drive.','Chorus-Ensemble slow, for wobble.','Vinyl Distortion crackle, Reverb send.'],tip:'Play slightly behind the beat with soft velocity.'},
 {k:'Lofi',h:'Lazy lofi drums',m:'Lofi · 10 min',l:['Tempo 70 to 90.','MPC 16 swing groove (55 to 60) from the Groove Pool.','Lower and vary hat velocities.','Drum Buss for weight, gentle high cut.'],tip:'A tiny bit late on the snare feels laid back.'},
 {k:'Lofi',h:'Tape wobble',m:'Lofi · 5 min',l:['Echo with Modulation up and Dry/Wet low.','Or an LFO on pitch, very slow and tiny.'],tip:'Wobble that you feel more than hear.'},
@@ -130,7 +131,7 @@ recipes:[
 {k:'Synthwave',h:'Arp motion',m:'Synthwave · 5 min',l:['Launchkey Arp on, rate 1/16, gate short.','Echo dotted 1/8 after the synth.'],tip:'Arp plus dotted delay = instant 80s.'}
 ]}],
 mixing:[
-{t:'Mixing checks',d:'Quick checks before you call a loop done.',c:[
+{t:'The checks',d:'Go top to bottom.',c:[
 {h:'Levels first',m:'Mix · 5 min',l:['Turn everything down, bring parts up one at a time.','Keep master peaks around −6 dB.'],tip:'Most "it sounds bad" problems are just volume.'},
 {h:'One thing owns the low end',m:'Mix · 3 min',l:['Decide: kick or bass holds the deepest notes.','Low cut everything else.','Sidechain if they still fight.'],tip:'Muddy mixes have too many things in the lows.'},
 {h:'Make space with EQ',m:'Mix · 5 min',l:['If two parts clash, cut a little from one where the other shines.','Cut before you boost.'],tip:'Small cuts across many tracks beat big boosts on one.'},
@@ -140,16 +141,19 @@ mixing:[
 {h:'Finish last',m:'Mix · 2 min',l:['Limiter last on the master, ceiling around −1 dB.','Don\'t chase loudness.'],tip:'Take a break before judging. Ears tire after about an hour.'}
 ]}],
 glossary:[
-{t:'Glossary',d:'Plain-English definitions. Search the box above.',terms:[
+{t:'Terms',d:'Alphabetical.',terms:[
 ['ADSR','Attack, Decay, Sustain, Release: the shape of a note over time.'],['Arpeggiator (Arp)','Plays the notes of a held chord one at a time in a pattern.'],['Automation','Recorded knob moves that play back with the song.'],['Bounce','Render part of a project to an audio file.'],['BPM','Beats per minute, the tempo.'],['Capture','Live grabbing what you just played even though you weren\'t recording.'],['Chord tone','A note that belongs to the current chord.'],['Clip','A block of MIDI or audio in Live.'],['Cutoff','The point where a filter starts removing sound.'],['Diatonic','Using only the notes of the current key.'],['Dry/Wet','Mix between the original sound (dry) and the effect (wet).'],['Gain staging','Keeping levels healthy through the chain so nothing clips.'],['Groove','A timing and velocity feel applied to notes, like swing.'],['Headroom','Space between your loudest peak and 0 dB.'],['Inversion','A chord with a note other than the root on the bottom.'],['LFO','Low-frequency oscillator: a slow wobble that moves another control.'],['Macro','One knob on a Rack that controls several settings.'],['MIDI','Note instructions (which key, how hard), not sound itself.'],['Quantize','Snap notes to the grid.'],['Rack','A container that groups devices with Macro knobs.'],['Resonance','A boost at the filter cutoff that adds a whistle or squelch.'],['Return track','A shared effects track that other tracks send to.'],['Scene','A row of clips in Session view that launch together.'],['Sidechain','Letting one sound (like the kick) control an effect on another.'],['Swing','Delaying every other note for a bouncy, human feel.'],['Velocity','How hard a note is played.'],['Voice leading','Moving each chord note the shortest distance to the next chord.'],['Voicing','How the notes of a chord are arranged on the keys.'],['Warp','Live stretching audio to match the tempo.']
 ]}],
 shelf:[
+{t:'Learn with Ableton',d:'Free official lessons. Your plan uses these in the weekend sessions of weeks 1 to 4; otherwise they are optional extras.',shelf:[
+['core','Ableton Learn','Interactive browser courses: Beats, Playground and more.','https://learn.ableton.com/'],
+['core','Learn Push 2 videos','Short official videos, one topic each.','https://www.ableton.com/en/help/learn-push-2/'],
+['core','Learning Music','Beats, chords, melody and basslines in the browser.','https://learningmusic.ableton.com/'],
+['core','Learning Synths','Filters, envelopes and oscillators, hands on.','https://learningsynths.ableton.com/']
+]},
 {t:'Core',d:'What to use now.',shelf:[
 ['core','Piano Marvel','Daily piano practice: Method, Technique, SASR.','https://pianomarvel.com'],
 ['core','Practice plan','Your 8-week plan and daily routine.','https://claude.ai/artifact/89TXbXMq2PXuX2imDtJjVs'],
-['core','Learn Push 2 videos','Ableton\'s free short videos, by topic.','https://www.ableton.com/en/help/learn-push-2/'],
-['core','Learning Music','Free browser lessons on beats, chords and melody.','https://learningmusic.ableton.com/'],
-['core','Learning Synths','Free browser lessons on filters and envelopes.','https://learningsynths.ableton.com/'],
 ['core','Live 12 manual','The reference for every device here.','https://www.ableton.com/en/live-manual/12/'],
 ['core','Push manual','Ableton\'s Push reference.','https://www.ableton.com/en/push/manual'],
 ['core','Launchkey Mini 25 MK4 guide','Novation\'s hardware overview and combos.','https://userguides.novationmusic.com/hc/en-gb/articles/27441121693714-Launchkey-Mini-25-hardware-overview'],
@@ -167,13 +171,23 @@ const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const page=document.body.dataset.page;
 const here=PAGES.find(p=>p[0]==page);
 
-let barEl=document.getElementById('bar');if(!barEl){barEl=document.createElement('div');barEl.id='bar';barEl.className='bar';document.body.prepend(barEl)}
-barEl.innerHTML=`<div class="barin"><a class="brand" href="index.html">Music lab</a><nav class="scroll" aria-label="Pages">${PAGES.map(p=>`<a href="${p[1]}"${p[0]==page?' aria-current="page"':''}>${p[2]}</a>`).join('')}</nav></div>`;
-const cur=document.querySelector('.scroll a[aria-current]');if(cur)cur.scrollIntoView({inline:'center',block:'nearest'});
+const GROUPS=['Play','Gear','Sound','Reference'];
+const grpOf=id=>(PAGES.find(p=>p[0]==id)||[])[4];
+const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',wave:'<path d="M2 12h3l3-8 4 16 4-12 3 4h3"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'};
+const cur=PAGES.find(p=>p[0]==page);
+const side=document.createElement('nav');side.className='side';side.setAttribute('aria-label','Pages');
+side.innerHTML=`<a class="brand" href="index.html">Music lab</a><a class="it home" href="index.html"${page=='index'?' aria-current="page"':''}>My path</a>`+GROUPS.map(g=>`<div class="lbl">${g}</div>`+PAGES.filter(p=>p[4]==g).map(p=>`<a class="it" href="${p[1]}"${p[0]==page?' aria-current="page"':''}>${p[2]}</a>`).join('')).join('');
+const mt=document.createElement('nav');mt.className='mtabs';mt.setAttribute('aria-label','Main');
+const tabs=[['index.html','Today','home',page=='index'],['chords.html','Play','music',grpOf(page)=='Play'],['controllers.html','Gear','grid',grpOf(page)=='Gear'],['effects.html','Sound','wave',grpOf(page)=='Sound'],['browse.html','More','search',grpOf(page)=='Reference']];
+mt.innerHTML=tabs.map(t=>`<a href="${t[0]}"${t[3]?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic[t[2]]}</svg>${t[1]}</a>`).join('');
+document.body.prepend(side);document.body.append(mt);
+const ob=document.getElementById('bar');if(ob)ob.remove();
 
-const card=c=>`<article class="card" id="${slug(c.h)}" data-k="${c.k||''}"><h3>${c.h}</h3><div class="meta">${c.m}</div><ol>${c.l.map(x=>`<li>${x}</li>`).join('')}</ol>${c.tip?`<p class="tip">${c.tip}</p>`:''}</article>`;
-const sec=(s,i)=>`<section class="band${(s.alt||i%2)?' alt':''}"><div class="wrap"><div class="sh"><h2>${s.t}</h2><p>${s.d}</p></div>${
- s.c?`<div class="grid">${s.c.map(card).join('')}</div>`:
+const dev={push:'Push 2 · ',launchkey:'Launchkey · ',ableton:'Live · '}[page];
+const meta=m=>dev&&m.startsWith(dev)?m.slice(dev.length):m;
+const card=(c,i)=>`<article class="card${c.first?' first':''}" id="${slug(c.h)}" data-k="${c.k||''}">${c.first?'<span class="st">Start here</span>':''}<h3>${c.h}</h3><div class="meta">${meta(c.m)}</div><ol>${c.l.map(x=>`<li>${x}</li>`).join('')}</ol>${c.tip?`<p class="tip">${c.tip.startsWith('<strong>')?'':'<span class="tl">Tip:</span> '}${c.tip}</p>`:''}</article>`;
+const sec=(s,i)=>`<section class="band"><div class="wrap"><div class="sh"><h2>${s.t}</h2><p>${s.d}</p></div>${
+ s.c?`<div class="grid">${s.c.map((c,j)=>card(i==0&&j==0&&!s.chips?{...c,first:1}:c)).join('')}</div>`:
  s.keys?`<ul class="keys">${s.keys.map(k=>`<li><span>${k[0]}</span><span>${K(k[1])}</span></li>`).join('')}</ul>`:
  s.terms?`<div class="terms">${s.terms.map(t=>`<div class="term" id="${slug(t[0])}"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}</div>`:
  `<div class="tiles">${s.shelf.map(x=>`<a class="tile" href="${x[3]}"><span class="tag ${x[0]}">${x[0]=='core'?'Core':'Later'}</span><b>${x[1]}</b><span>${x[2]}</span></a>`).join('')}</div>`
@@ -183,7 +197,7 @@ if(D[page]&&main.isConnected)main.insertAdjacentHTML('beforeend',D[page].map(sec
 
 const chipBox=document.getElementById('chips');
 let kind='';
-if(chipBox&&D[page]){const ks=[...new Set(D[page].flatMap(s=>(s.c||[]).map(c=>c.k).filter(Boolean)))];chipBox.innerHTML=['All',...ks].map(k=>`<button data-k="${k=='All'?'':k}" aria-pressed="${k=='All'}">${k}</button>`).join('');
+if(chipBox&&D[page]){const ks=[...new Set(D[page].flatMap(s=>(s.c||[]).map(c=>c.k).filter(Boolean)))];if(ks.length)chipBox.innerHTML=['All',...ks].map(k=>`<button data-k="${k=='All'?'':k}" aria-pressed="${k=='All'}">${k}</button>`).join('');
  chipBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;for(const x of chipBox.children)x.setAttribute('aria-pressed',x===b);filter()})}
 const q=document.getElementById('q');
 function filter(){
@@ -193,10 +207,11 @@ function filter(){
   s.classList.toggle('hide',!n);if(n)any++}
  const no=document.getElementById('none');if(no)no.classList.toggle('hide',!!any);
 }
-if(q&&page!='index')q.addEventListener('input',filter);
+if(q&&page!='browse')q.addEventListener('input',filter);
 
-if(page=='index'){
- document.getElementById('tiles').innerHTML=PAGES.slice(1).map(p=>{const n=(D[p[0]]||[]).reduce((a,s)=>a+(s.c||s.keys||s.terms||s.shelf||[]).length,0);return `<a class="tile" href="${p[1]}"><b>${p[2]}</b><span>${p[3]}</span><em>${n?n+' entries':'Interactive'}</em></a>`}).join('');
+if(page=='browse'){
+ const tl=p=>{const n=(D[p[0]]||[]).reduce((a,s)=>a+(s.c||s.keys||s.terms||s.shelf||[]).length,0);return `<a class="tile" href="${p[1]}"><b>${p[2]}</b><span>${p[3]}</span><em>${n?n+' entries':'Interactive'}</em></a>`};
+ document.getElementById('tiles').innerHTML=`<p class="grp">Start</p><div class="tiles">${tl(PAGES[0])}</div>`+GROUPS.map(g=>`<p class="grp">${g}</p><div class="tiles">${PAGES.filter(p=>p[4]==g&&p[0]!='browse').map(tl).join('')}</div>`).join('');
  const all=[];for(const p of PAGES)for(const s of D[p[0]]||[]){for(const c of s.c||[])all.push([c.h,p,slug(c.h),c.h+' '+c.m+' '+c.l.join(' ')+' '+(c.tip||'')]);for(const k of s.keys||[])all.push([k[0]+': '+k[1],p,'',k.join(' ')]);for(const t of s.terms||[])all.push([t[0],p,slug(t[0]),t.join(' ')]);for(const x of s.shelf||[])all.push([x[1],p,'',x[1]+' '+x[2]])}
  const hits=document.getElementById('hits'),hb=document.getElementById('hitsband');
  q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();hb.classList.toggle('hide',!v);if(!v)return;
@@ -255,5 +270,44 @@ if(fEl){
  $('sev').addEventListener('click',e=>{e.currentTarget.setAttribute('aria-pressed',e.currentTarget.getAttribute('aria-pressed')!='true');dia()});
  $('dia').addEventListener('click',e=>{const x=e.target.closest('button');if(x){st.r=+x.dataset.r;st.t=+x.dataset.t;st.inv=0;draw();fEl.scrollIntoView({block:'nearest'})}});
  draw();dia();
+}
+
+if(page=='index'){
+ const W=[
+["Wake the hands up","Dec 14 to 20","C and G five-finger patterns","Find your home Method segment: skim Level 1, stop where it takes 2 to 3 tries. Take the Beginner SASR once this week.","Cmaj7, Am7, Dm7, G7","Learn your tools 1: Launchkey firmware and setup, Learn Push 2 (Overview, Navigate and Browse, Step sequencing, Playing drums), Ableton Learn Beats course"],
+["Your first lofi loop","Dec 21 to 27","G major scale","Method in your home segment, plus Path of the Wind in Learn mode","Lofi 1: Fmaj7, Em7, Dm7, Cmaj7","Learn your tools 2: Learn Push 2 (Play melodies, Play chords, Note Mode), Launchkey MK4 Chord Map and arp. Record Lofi 1 into Electric."],
+["Smooth moves","Dec 28 to Jan 3","Chord inversion exercises","Method, plus Path of the Wind in Play mode for a score","ii V I: Dm9, G13, Cmaj9","Learn your tools 3: Learn Push 2 (Sampling, Slicing, Session View), Learning Music chords and basslines, Rachel K Collier's Launchkey walkthrough"],
+["Mix and synths","Jan 4 to 10","F major scale","Method, plus One Summer's Day. Retake the SASR once.","Anime: Fmaj7, G, Em7, Am7","Learn your tools 4: Learn Push 2 (Mixing, Automation, Sidechaining), Learning Synths. Add bass and the lofi chain to your loop."],
+["First track","Jan 11 to 17","A minor scale and arpeggio","Method, plus start Merry-Go-Round of Life (easy)","Review Lofi 1 and the anime progression","Arrange your lofi loop to about 1:30 and export. Your first lofi track."],
+["Night drives","Jan 18 to 24","Arpeggio exercises","Method, plus Merry-Go-Round in small chunks","Synthwave 1: Am, F, C, G","Drift pad and drums at 100 BPM, with a gated snare"],
+["Pump and polish","Jan 25 to 31","E minor scale","Method, plus Merry-Go-Round hands together, with pedal","Just the Two of Us: Abmaj7, G7, Cm7, Bbm7 Eb7","Arpeggiated pluck, Wavetable bass, sidechain pump, balance levels"],
+["Finish","Feb 1 to 7","Your choice","Retake the SASR. Play your best piece in Play mode and record it.","Every progression in a new key","Finish and export your synthwave track"]
+ ];
+ const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],KEY="pbp-v1";
+ let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}};
+ const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),st0=new Date(2026,11,14);
+ const diff=Math.round((t0-st0)/864e5),wi=diff<0?0:Math.min(7,Math.floor(diff/7)),di=diff<0?-1:diff%7;
+ const todayId=diff>=0&&diff<56?`w${wi}d${di}`:null,w=W[wi];
+ const fmt=t0.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+ const $=id=>document.getElementById(id);
+ $('when').textContent=diff<0?`${fmt}. Week 1 starts Monday, December 14. Here's a preview.`:diff>=56?`${fmt}. All 8 weeks done. Keep the daily habit going.`:`${fmt} · Week ${wi+1}, day ${di+1}: ${w[0]}`;
+ $('tasks').innerHTML=[["4 min","Technique",w[2],""],["8 min","Method or piece",w[3],""],["3 min","Chords",w[4],'<a href="chords.html">Look them up in the chord finder</a>']].map(t=>`<div class="task"><span class="mins">${t[0]}</span><div><b>${t[1]}</b><span>${t[2]}</span>${t[3]?'<br>'+t[3]:''}</div></div>`).join('');
+ const dow=t0.getDay();
+ $('beat').textContent=w[5]+'.';
+ $('beatwhen').textContent=(dow===0||dow===6)?'Today or tomorrow, 45 to 60 minutes':'This weekend, 45 to 60 minutes';
+ const tb=$('todayBox');
+ if(!todayId){tb.disabled=true;$('todayLbl').textContent=diff<0?'Tick boxes start Monday':'All 8 weeks done'}
+ const strip=i=>DN.map((d,j)=>{const id=`w${i}d${j}`;return `<label class="${i==wi&&j==di?'is-today':''}"><input type="checkbox" data-id="${id}" aria-label="Week ${i+1} ${d}"${done[id]?' checked':''}>${d.slice(0,2)}</label>`}).join('');
+ $('strip').innerHTML=strip(wi);
+ $('weeks').innerHTML=W.map((x,i)=>{const n=DN.filter((d,j)=>done[`w${i}d${j}`]).length;return `<details class="wk${i==wi?' cur':''}"${i==wi?' open':''}><summary><span class="n">${i+1}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="c" data-c="${i}">${n} of 7</span></summary><div class="wkb"><dl><dt>Technique</dt><dd>${x[2]}</dd><dt>Method or piece</dt><dd>${x[3]}</dd><dt>Chords</dt><dd>${x[4]}</dd><dt>Weekend session</dt><dd>${x[5]}</dd></dl><div class="strip">${strip(i)}</div></div></details>`}).join('');
+ function upd(){const n=Object.values(done).filter(Boolean).length;$('fill').style.width=(n/56*100)+'%';$('count').textContent=n+' of 56 days';
+  for(const c of document.querySelectorAll('input[data-id]'))c.checked=!!done[c.dataset.id];
+  for(const c of document.querySelectorAll('[data-c]')){const i=+c.dataset.c;c.textContent=DN.filter((d,j)=>done[`w${i}d${j}`]).length+' of 7'}
+  if(todayId)tb.checked=!!done[todayId];
+  const wk=DN.filter((d,j)=>done[`w${wi}d${j}`]).length;$('wkcount').textContent=`${wk} of 7 this week`}
+ document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.id){done[t.dataset.id]=t.checked;save();upd()}});
+ tb.addEventListener('change',()=>{if(!todayId)return;done[todayId]=tb.checked;save();upd()});
+ upd();
 }
 }
