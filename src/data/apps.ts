@@ -80,9 +80,9 @@ export const apps: App[] = [
       { name: 'Web', status: 'live', url: 'https://seattlegrocery.deals', label: 'seattlegrocery.deals' },
       {
         name: 'iPhone and iPad',
-        status: 'beta',
-        url: 'https://testflight.apple.com/join/NbQ9pXvw',
-        store: 'testflight',
+        status: 'live',
+        url: 'https://apps.apple.com/us/app/seattle-grocery-deals/id6827391435',
+        store: 'app-store',
       },
     ],
   },
