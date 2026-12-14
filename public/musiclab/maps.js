@@ -6,7 +6,7 @@ const L=(r,c)=>[c?92.8:87,33+r*5.7,5.4,4.8];
 const LC=r=>[2,33+r*5.7,9.5,4.8];
 const P=(n,a,what,how)=>I(n,"btn",a[0],a[1],a[2],a[3],what,how);
 const D={
-push:{t:"Push 2",W:100,H:86,sy:0.88,s:"Fixed Length",m:PM,ml:"Push 2 chapter of the Live 12 manual",note:"Drawn by area, not to scale. Find the label printed on your Push, or search. Hold Shift with many buttons for a second job.",items:[
+push:{t:"Push 2",W:100,H:86,s:"Fixed Length",m:PM,ml:"Push 2 chapter of the Live 12 manual",note:"Drawn by area, not to scale. Find the label printed on your Push, or search. Hold Shift with many buttons for a second job.",items:[
 I("Tempo encoder","knob",3,2,5,5,"The small encoder above Tap Tempo changes the tempo.",["Turn it: 1 BPM per step.","Hold Shift while turning for 0.1 BPM steps."]),
 I("Swing encoder","knob",10.5,2,5,5,"The small encoder above Metronome sets the swing amount.",["Swing is used by Quantize and Repeat.","Small amounts give a lazy, lofi feel."]),
 I("Tap Tempo","btn",2,8,7,3.6,"Sets the tempo from your taps.",["Tap it once per beat, a few times in a row."]),
@@ -97,11 +97,11 @@ I("Browser","pane",0.5,5.6,19,37,"Every sound, instrument, effect, sample and pl
 I("Session View","sess",20.5,5.6,68,27,"Tracks are columns and each cell is a clip slot. Made for jamming and trying loops.",["Click a clip's triangle to launch it.","A row of clips is a scene.","Arm a track and empty slots show record buttons."],LM+"session-view/"),
 I("Scenes and Main track","pane",89.5,5.6,10,37,"Scene launch buttons, with the Main track's volume below.",["Click a scene's triangle to launch the whole row.","Stop All Clips sits at the bottom of this column."],LM+"session-view/"),
 I("Mixer","pane",20.5,33.6,68,9,"Each track's volume, pan, sends, mute, solo and arm, under its clips.",["Show or hide: <kbd>Cmd Option M</kbd>.","In Arrangement View the mixer sits to the right of the tracks."],LM+"mixing/"),
-I("Clip View","pane",0.5,43.6,44,12,"The notes of a MIDI clip (piano roll) or the waveform of an audio clip, with loop and clip settings.",["Double-click a clip to open it.","<kbd>Shift Tab</kbd> switches between Clip and Device View."],LM+"clip-view/"),
-I("Device View","pane",45.5,43.6,54,12,"The instruments and effects on the selected track. Sound flows left to right.",["<kbd>Shift Tab</kbd> switches between Clip and Device View.","Drop effects here from the Browser."],LM+"working-with-instruments-and-effects/"),
-I("Info View","cb",0.5,56.6,19,3,"Names whatever you hover over and says what it does. The best learning tool in Live.",["Toggle it with the button in the bottom left corner, or press <kbd>?</kbd>."],LM+"first-steps/"),
-I("Status bar","cb",20.5,56.6,65,3,"Messages, errors and update notices.",[]),
-I("View toggles","cb",86.5,56.6,13,3,"Bottom right switches that show or hide the Clip View, Device View and Mixer.",[]),
+I("Clip View","pane",0.5,43.6,44,11.4,"The notes of a MIDI clip (piano roll) or the waveform of an audio clip, with loop and clip settings.",["Double-click a clip to open it.","<kbd>Shift Tab</kbd> switches between Clip and Device View."],LM+"clip-view/"),
+I("Device View","pane",45.5,43.6,54,11.4,"The instruments and effects on the selected track. Sound flows left to right.",["<kbd>Shift Tab</kbd> switches between Clip and Device View.","Drop effects here from the Browser."],LM+"working-with-instruments-and-effects/"),
+I("Info View","cb",0.5,55.8,19,3.8,"Names whatever you hover over and says what it does. The best learning tool in Live.",["Toggle it with the button in the bottom left corner, or press <kbd>?</kbd>."],LM+"first-steps/"),
+I("Status bar","cb",20.5,55.8,65,3.8,"Messages, errors and update notices.",[]),
+I("View toggles","cb",86.5,55.8,13,3.8,"Bottom right switches that show or hide the Clip View, Device View and Mixer.",[]),
 I("Arrangement View","x",null,0,0,0,"The timeline: tracks are rows and time runs left to right. Where a loop becomes a song.",["<kbd>Tab</kbd> switches to it."],LM+"arrangement-view/"),
 I("Learn View","x",null,0,0,0,"Built-in interactive lessons inside Live.",["<kbd>Cmd Option 7</kbd>, or the Help menu."],LM+"first-steps/"),
 I("Groove Pool","x",null,0,0,0,"The grooves used in your Set. Adjust how much swing each one adds.",["<kbd>Cmd Option 6</kbd>."],LM+"using-grooves/")
@@ -116,8 +116,8 @@ function keys(){let h="";const B=[0,1,3,4,5,7,8,10,11,12];for(let i=0;i<15;i++)h
 const TC=["#ff6b6b","#ffb84d","#5ad1a7","#5aa9ff"],TN=["Drums","Keys","Bass","Pad"];
 function padsPush(){let h="";for(let r=0;r<8;r++)for(let c=0;c<8;c++){let col="#2c3133";if(r<4)col=[0,4].includes(r*8+c)||[2,6,10,14,16,20,24,28].includes(r*8+c)?"#e8e8e8":"#3a4a5c";else if(c<4)col=(r==7&&c==0)?"#7CFC9A":"#f2c84b";else col=(r==4&&c==4)?"#7cc8ff":"#2f3a44";h+=`<i style="background:${col}"></i>`}return h}
 function padsLk(){let h="";const C=["#ff5c7a","#ff5c7a","#f6b693","#f6b693","#5aa9ff","#5aa9ff","#5ad1a7","#5ad1a7"];for(let r=0;r<2;r++)for(let c=0;c<8;c++)h+=`<i style="background:${C[c]};opacity:${r?0.55:0.9}"></i>`;return h}
-function disp(){let h="";for(let i=0;i<8;i++){const on=i<4;h+=`<b style="color:${on?TC[i]:"#5d6b70"}">${on?TN[i]:"—"}</b>`}for(let i=0;i<8;i++){const on=i<4,v=[70,55,62,40][i]||0;h+=`<em style="--v:${on?v:0}%;--c:${on?TC[i]:"#333"}"></em>`}for(let i=0;i<8;i++)h+=`<s>${i<4?"Volume":""}</s>`;return`<span class="disp">${h}</span><small class="dlab">Mix mode, example</small>`}
-function sess(){let h="";const cl=[[1,1,1,0,1,0],[1,1,0,1,0,0],[1,0,1,1,0,0],[0,1,1,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]];for(let c=0;c<8;c++){h+=`<span class="trk"><b style="background:${TC[c]||"#4a4a4a"}">${c<4?(c+1)+" "+TN[c]:(c+1)+" MIDI"}</b>${cl[c].map((x,r)=>`<i style="${x?`background:${TC[c]}`:""}">${x&&r==0&&c<3?"▶":""}</i>`).join("")}</span>`}return`<span class="nm">${"Session View"}</span><span class="sg">${h}</span>`}
+function disp(){let h="";for(let i=0;i<8;i++){const on=i<4;h+=`<b style="color:${on?TC[i]:"#8a979b"}">${on?TN[i]:"—"}</b>`}for(let i=0;i<8;i++){const on=i<4,v=[70,55,62,40][i]||0;h+=`<em style="--v:${on?v:0}%;--c:${on?TC[i]:"#333"}"></em>`}for(let i=0;i<8;i++)h+=`<s>${i<4?"Volume":""}</s>`;return`<span class="disp">${h}</span><small class="dlab">Mix mode, example</small>`}
+function sess(){let h="";const cl=[[1,1,1,0,1,0],[1,1,0,1,0,0],[1,0,1,1,0,0],[0,1,1,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]];for(let c=0;c<8;c++){h+=`<span class="trk"><b style="background:${TC[c]||"#4a4a4a"};color:${c<4?"#111":"#eee"}">${c<4?(c+1)+" "+TN[c]:(c+1)+" MIDI"}</b>${cl[c].map((x,r)=>`<i style="${x?`background:${TC[c]}`:""}">${x&&r==0&&c<3?"▶":""}</i>`).join("")}</span>`}return`<span class="nm">${"Session View"}</span><span class="sg">${h}</span>`}
 function inner(it){
  const t=it.n;
  switch(it.k){
@@ -143,10 +143,11 @@ function inner(it){
   return led&&it.k=="btn"?`<span style="color:${led}">${lab}</span>`:lab}
  }
 }
+function lbl(it){const v=inner(it),plain=v.replace(/<[^>]*>/g,"");return plain==it.n&&!/<(i|b|em|s|small|span class)/.test(v)?v:`<span class="vh">${it.n}</span><span class="dk" aria-hidden="true">${v}</span>`}
 function render(){
  const d=D[cur],sy=d.sy||1,H=d.H*sy;
  dev.className="dev "+cur;dev.style.aspectRatio=d.W+"/"+H;
- dev.innerHTML=d.items.map((it,i)=>it.x==null?"":`<button data-i="${i}" class="${it.k}" title="${it.n}" aria-label="${it.n}" style="left:${it.x}%;top:${pct(it.y*sy,H)};width:${it.w}%;height:${pct(it.k=="knob"?it.w:it.h*sy,H)}">${inner(it)}</button>`).join("");
+ dev.innerHTML=d.items.map((it,i)=>it.x==null?"":`<button data-i="${i}" class="${it.k}" style="left:${it.x}%;top:${pct(it.y*sy,H)};width:${it.w}%;height:${pct(it.k=="knob"?it.w:it.h*sy,H)}">${lbl(it)}</button>`).join("");
  const x=d.items.map((it,i)=>it.x==null?`<button data-i="${i}">${it.n}</button>`:"").join("");
  chips.innerHTML=x?`<span>Not drawn:</span>${x}`:"";
  note.textContent=d.note;
