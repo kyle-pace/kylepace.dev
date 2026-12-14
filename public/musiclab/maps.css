@@ -105,16 +105,23 @@ body[data-page=controllers] .lede,body[data-page=live] .lede{font-size:15px;marg
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dev .dk{display:contents}
 
-/* fit with the sidebar layout (Dec 14): diagram gets the full column; info becomes a pinned panel below it */
+/* layout with the sidebar (Dec 14, v2): the panel never covers the diagram */
 .mapw > div:first-child{min-width:0}
-@media(max-width:1499px){
+.wrap:has(.mapw){max-width:1240px}
+@media(max-width:959px){
  .mapw{grid-template-columns:minmax(0,1fr)}
- .info{position:sticky;top:auto;bottom:0;z-index:4;max-height:32vh;overflow:auto;box-shadow:0 -8px 24px rgba(0,0,0,.22);border-radius:14px 14px 0 0;padding-top:12px}
- .info h3{margin-top:8px;font-size:19px}
+ .info{position:sticky;top:auto;bottom:58px;z-index:4;max-height:34vh;overflow:auto;box-shadow:0 -8px 24px rgba(0,0,0,.22);border-radius:14px 14px 0 0;padding-top:12px}
 }
-@media(max-width:959px){.info{bottom:58px}}
-.wrap:has(.mapw){max-width:1200px}
-@media(min-width:960px) and (max-width:1499px){.info{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:0 24px;align-items:start}.info #mq,.info .found{grid-column:1}.info #minfo{grid-column:2;grid-row:1/span 3}.info h3{margin-top:0}}
+@media(min-width:960px) and (max-width:1279px){
+ .mapw{grid-template-columns:minmax(0,1fr)}
+ .info{position:static;max-height:none;overflow:visible;box-shadow:none}
+}
+@media(min-width:1280px){
+ body[data-page=controllers] .band,body[data-page=live] .band{padding-left:24px;padding-right:24px}
+ .mapw{grid-template-columns:minmax(0,1fr) 260px;gap:16px}
+ .info{position:sticky;top:16px;bottom:auto;max-height:calc(100vh - 32px);overflow:auto;box-shadow:none;border-radius:14px;padding:14px}
+ .info h3{margin-top:10px;font-size:19px}
+}
 
 /* Live 12 window, readable (Dec 14) */
 .dev.live,.dev.arr{background:#141414;border-radius:8px;box-shadow:none;--f:max(12px,1.3cqi)}
@@ -180,3 +187,6 @@ body[data-page=controllers] .lede,body[data-page=live] .lede{font-size:15px;marg
 .th u{background:#3e3e3e;color:#ddd;padding:0 4px;border-radius:2px;font-weight:700}
 .th u:first-of-type{color:#111}.th u.r{color:#ff6b6b}
 .dev .lv.sel{outline:3px solid var(--peach);outline-offset:-1px}
+.dd b{flex:none}
+.kn{grid-template-columns:repeat(4,1fr);overflow:hidden}
+.dev.live .cb,.dev.arr .cb{padding:2px 1px}

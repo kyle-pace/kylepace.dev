@@ -109,12 +109,12 @@ I("Groove Pool","x",null,0,0,0,"The grooves used in your Set. Adjust how much sw
 {
 const LV=LM;
 const CB=()=>[
-I("Browser options","cb",0.3,0.4,6.6,4.6,"Shows or hides the Browser.",["Shortcut: <kbd>Cmd Option B</kbd>."],LV+"working-with-the-browser/"),
-I("Tempo and metronome","cb",7.2,0.4,15.4,4.6,"Tempo, Tap, time signature and the metronome.",["Click the tempo and type a number, or drag up and down.","Click Tap in time to set the tempo.","The metronome button turns the click on or off."],LV+"live-concepts/"),
+I("Browser options","cb",0.3,0.4,7.6,4.6,"Shows or hides the Browser.",["Shortcut: <kbd>Cmd Option B</kbd>."],LV+"working-with-the-browser/"),
+I("Tempo and metronome","cb",8.2,0.4,14.4,4.6,"Tempo, Tap, time signature and the metronome.",["Click the tempo and type a number, or drag up and down.","Click Tap in time to set the tempo.","The metronome button turns the click on or off."],LV+"live-concepts/"),
 I("Scale","cb",23,0.4,8,4.6,"The Set's key and scale, new in Live 12.",["Pick a root and scale here.","MIDI clips can highlight the scale's notes, and some devices can follow it."],LV+"editing-midi/"),
 I("Follow and position","cb",31.4,0.4,9.6,4.6,"Follow keeps the view scrolling with playback. The numbers show the play position in bars, beats and sixteenths.",[],LV+"live-concepts/"),
-I("Transport","cb",41.4,0.4,8,4.6,"Play, Stop and Arrangement Record.",["<kbd>Space</kbd> plays or stops.","<kbd>F9</kbd> records into the Arrangement."],LV+"recording-new-clips/"),
-I("Automation and Capture","cb",49.8,0.4,11,4.6,"Automation Arm, Re-enable Automation and Capture MIDI.",["Automation Arm on: knob moves are recorded as automation.","Capture MIDI (<kbd>Cmd Shift C</kbd>) turns what you just played into a clip."],LV+"automation/"),
+I("Transport","cb",41.4,0.4,9,4.6,"Play, Stop and Arrangement Record.",["<kbd>Space</kbd> plays or stops.","<kbd>F9</kbd> records into the Arrangement."],LV+"recording-new-clips/"),
+I("Automation and Capture","cb",50.8,0.4,10,4.6,"Automation Arm, Re-enable Automation and Capture MIDI.",["Automation Arm on: knob moves are recorded as automation.","Capture MIDI (<kbd>Cmd Shift C</kbd>) turns what you just played into a clip."],LV+"automation/"),
 I("Arrangement loop","cb",61.2,0.4,11,4.6,"Turns the Arrangement loop on or off and sets where it starts and how long it is.",[],LV+"arrangement-view/"),
 I("MIDI and CPU","cb",72.6,0.4,12,4.6,"MIDI lights flash when Live receives MIDI. The CPU meter shows how hard your Mac is working.",["Keys not making sound? Check that the MIDI light flashes when you play."],LV+"live-concepts/"),
 I("View selector","cb",85,0.4,14.7,4.6,"Switches between Session and Arrangement View.",["Shortcut: <kbd>Tab</kbd>."],LV+"live-concepts/")];
@@ -175,6 +175,7 @@ function lvMock(t){
 function inner(it){
  const t=it.n;
  switch(it.k){
+ case"cb":{const sh={"Browser options":"Browser","Tempo and metronome":"Tempo","Follow and position":"Position","Automation and Capture":"Capture","Arrangement loop":"Loop","MIDI and CPU":"MIDI / CPU","View selector":"Views"}[t];if(sh&&dev.classList.length&&/live|arr/.test(dev.className))return sh;return t}
  case"lv":return`<span class="lvb">${{"Scenes and Main track":"Scenes","Arrangement mixer":"Mixer","Ruler and loop brace":"Ruler"}[t]||t}</span>${lvMock(t)}`;
  case"grp":return"<i></i>".repeat(8);
  case"r8":return t.startsWith("Lower")?TC.concat(["","","",""]).map(c=>`<i style="${c?`background:${c}`:""}"></i>`).join(""):"<i class='w8'></i>".repeat(8);

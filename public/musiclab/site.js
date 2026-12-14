@@ -287,14 +287,14 @@ if(fEl){
 
 if(page=='index'){
  const W=[
-["Wake the hands up","Dec 14 to 20","C and G five-finger patterns","Find your home Method segment: skim Level 1, stop where it takes 2 to 3 tries. Take the Beginner SASR once this week.","Lessons 1 and 2: C, F and G major","Learn your tools 1: Launchkey firmware and setup, Learn Push 2 (Overview, Navigate and Browse, Step sequencing, Playing drums), Ableton Learn Beats course"],
-["Your first lofi loop","Dec 21 to 27","G major scale","Method in your home segment, plus Path of the Wind in Learn mode","Lessons 3 and 4: A, D and E minor, then major vs minor","Learn your tools 2: Learn Push 2 (Play melodies, Play chords, Note Mode), Launchkey MK4 Chord Map and arp. Record Lofi 1 into Electric."],
-["Smooth moves","Dec 28 to Jan 3","Chord inversion exercises","Method, plus Path of the Wind in Play mode for a score","Lesson 5: inversions, so your hand barely moves","Learn your tools 3: Learn Push 2 (Sampling, Slicing, Session View), Learning Music chords and basslines, Rachel K Collier's Launchkey walkthrough"],
-["Mix and synths","Jan 4 to 10","F major scale","Method, plus One Summer's Day. Retake the SASR once.","Lessons 6 and 7: 7th chords, then both hands","Learn your tools 4: Learn Push 2 (Mixing, Automation, Sidechaining), Learning Synths. Add bass and the lofi chain to your loop."],
-["First track","Jan 11 to 17","A minor scale and arpeggio","Method, plus start Merry-Go-Round of Life (easy)","Review Lofi 1 and the anime progression","Arrange your lofi loop to about 1:30 and export. Your first lofi track."],
-["Night drives","Jan 18 to 24","Arpeggio exercises","Method, plus Merry-Go-Round in small chunks","Synthwave 1: Am, F, C, G","Drift pad and drums at 100 BPM, with a gated snare"],
+["Wake the hands up","Dec 14 to 20","C and G five-finger patterns","Find your home Method segment: skim Level 1, stop where it takes 2 to 3 tries. Take the Beginner SASR once this week.","First chords, lessons 1 and 2: what a chord is, then C, F and G major","Learn your tools 1: Launchkey firmware and setup, Learn Push 2 (Overview, Navigate and Browse, Step sequencing, Playing drums), Ableton Learn Beats course"],
+["Your first lofi loop","Dec 21 to 27","G major scale","Method in your home segment, plus Path of the Wind in Learn mode","First chords, lesson 3: A, D and E minor. Move slowly between C, Am, F and G","Learn your tools 2: Learn Push 2 (Play melodies, Play chords, Note Mode), Launchkey MK4 Chord Map and arp. Record your C, Am, F, G into Electric."],
+["Smooth moves","Dec 28 to Jan 3","Chord inversion exercises","Method, plus Path of the Wind in Play mode for a score","First chords, lessons 4 and 5: hearing major vs minor, then inversions","Learn your tools 3: Learn Push 2 (Sampling, Slicing, Session View), Learning Music chords and basslines, Rachel K Collier's Launchkey walkthrough"],
+["Mix and synths","Jan 4 to 10","F major scale","Method, plus One Summer's Day. Retake the SASR once.","First chords, lessons 6 and 7: 7th chords, then both hands (left hand plays the root)","Learn your tools 4: Learn Push 2 (Mixing, Automation, Sidechaining), Learning Synths. Add bass and the lofi chain to your loop."],
+["First track","Jan 11 to 17","A minor scale and arpeggio","Method, plus start Merry-Go-Round of Life (easy)","Lofi 1: Fmaj7, Em7, Dm7, Cmaj7","Swap Lofi 1 into your loop, arrange to about 1:30 and export. Your first lofi track."],
+["Night drives","Jan 18 to 24","Arpeggio exercises","Method, plus Merry-Go-Round in small chunks","Synthwave 1: Am, F, C, G (all chords you already know)","Drift pad and drums at 100 BPM, with a gated snare"],
 ["Pump and polish","Jan 25 to 31","E minor scale","Method, plus Merry-Go-Round hands together, with pedal","Just the Two of Us: Abmaj7, G7, Cm7, Bbm7 Eb7","Arpeggiated pluck, Wavetable bass, sidechain pump, balance levels"],
-["Finish","Feb 1 to 7","Your choice","Retake the SASR. Play your best piece in Play mode and record it.","Every progression in a new key","Finish and export your synthwave track"]
+["Finish","Feb 1 to 7","Your choice","Retake the SASR. Play your best piece in Play mode and record it.","Anime: Fmaj7, G, Em7, Am7, then review everything","Finish and export your synthwave track"]
  ];
 
  const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
