@@ -6,7 +6,7 @@ const L=(r,c)=>[c?92.8:87,33+r*5.7,5.4,4.8];
 const LC=r=>[2,33+r*5.7,9.5,4.8];
 const P=(n,a,what,how)=>I(n,"btn",a[0],a[1],a[2],a[3],what,how);
 const D={
-push:{t:"Push 2",W:100,H:86,s:"Fixed Length",m:PM,ml:"Push 2 chapter of the Live 12 manual",note:"Drawn by area, not to scale. Find the label printed on your Push, or search. Hold Shift with many buttons for a second job.",items:[
+push:{t:"Push 2",W:100,H:86,sy:0.88,s:"Fixed Length",m:PM,ml:"Push 2 chapter of the Live 12 manual",note:"Drawn by area, not to scale. Find the label printed on your Push, or search. Hold Shift with many buttons for a second job.",items:[
 I("Tempo encoder","knob",3,2,5,5,"The small encoder above Tap Tempo changes the tempo.",["Turn it: 1 BPM per step.","Hold Shift while turning for 0.1 BPM steps."]),
 I("Swing encoder","knob",10.5,2,5,5,"The small encoder above Metronome sets the swing amount.",["Swing is used by Quantize and Repeat.","Small amounts give a lazy, lofi feel."]),
 I("Tap Tempo","btn",2,8,7,3.6,"Sets the tempo from your taps.",["Tap it once per beat, a few times in a row."]),
@@ -113,11 +113,40 @@ let cur=ON[0],hits=[];
 try{const s=localStorage.getItem("lab-map");if(D[s])cur=s}catch(e){}
 const pct=(v,t)=>v/t*100+"%";
 function keys(){let h="";const B=[0,1,3,4,5,7,8,10,11,12];for(let i=0;i<15;i++)h+=`<i class="w" style="left:${i/15*100}%;width:${100/15}%"></i>`;for(const b of B)h+=`<i class="b" style="left:${(b+1)/15*100-2.2}%;width:4.4%"></i>`;return h}
-function inner(it){switch(it.k){case"grp":case"r8":return"<i></i>".repeat(8);case"col":return`<span class="g" style="grid-template-rows:repeat(8,1fr)">${"<i></i>".repeat(8)}</span>`;case"pads":return`<span class="g" style="grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(${it.r},1fr)">${"<i></i>".repeat(it.r*8)}</span>`;case"kb25":return keys();case"knob":case"strip":return"";case"pane":case"sess":return`<span>${it.n}</span>`;default:return it.n.replace(/^(Encoder|Pad) bank up$/,"▲").replace(/^(Encoder|Pad) bank down$/,"▼").replace("Scene launch >","&gt;")}}
+const TC=["#ff6b6b","#ffb84d","#5ad1a7","#5aa9ff"],TN=["Drums","Keys","Bass","Pad"];
+function padsPush(){let h="";for(let r=0;r<8;r++)for(let c=0;c<8;c++){let col="#2c3133";if(r<4)col=[0,4].includes(r*8+c)||[2,6,10,14,16,20,24,28].includes(r*8+c)?"#e8e8e8":"#3a4a5c";else if(c<4)col=(r==7&&c==0)?"#7CFC9A":"#f2c84b";else col=(r==4&&c==4)?"#7cc8ff":"#2f3a44";h+=`<i style="background:${col}"></i>`}return h}
+function padsLk(){let h="";const C=["#ff5c7a","#ff5c7a","#f6b693","#f6b693","#5aa9ff","#5aa9ff","#5ad1a7","#5ad1a7"];for(let r=0;r<2;r++)for(let c=0;c<8;c++)h+=`<i style="background:${C[c]};opacity:${r?0.55:0.9}"></i>`;return h}
+function disp(){let h="";for(let i=0;i<8;i++){const on=i<4;h+=`<b style="color:${on?TC[i]:"#5d6b70"}">${on?TN[i]:"—"}</b>`}for(let i=0;i<8;i++){const on=i<4,v=[70,55,62,40][i]||0;h+=`<em style="--v:${on?v:0}%;--c:${on?TC[i]:"#333"}"></em>`}for(let i=0;i<8;i++)h+=`<s>${i<4?"Volume":""}</s>`;return`<span class="disp">${h}</span><small class="dlab">Mix mode, example</small>`}
+function sess(){let h="";const cl=[[1,1,1,0,1,0],[1,1,0,1,0,0],[1,0,1,1,0,0],[0,1,1,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]];for(let c=0;c<8;c++){h+=`<span class="trk"><b style="background:${TC[c]||"#4a4a4a"}">${c<4?(c+1)+" "+TN[c]:(c+1)+" MIDI"}</b>${cl[c].map((x,r)=>`<i style="${x?`background:${TC[c]}`:""}">${x&&r==0&&c<3?"▶":""}</i>`).join("")}</span>`}return`<span class="nm">${"Session View"}</span><span class="sg">${h}</span>`}
+function inner(it){
+ const t=it.n;
+ switch(it.k){
+ case"grp":return"<i></i>".repeat(8);
+ case"r8":return t.startsWith("Lower")?TC.concat(["","","",""]).map(c=>`<i style="${c?`background:${c}`:""}"></i>`).join(""):"<i class='w8'></i>".repeat(8);
+ case"col":return`<span class="g" style="grid-template-rows:repeat(8,1fr)">${["1/4","1/4t","1/8","1/8t","1/16","1/16t","1/32","1/32t"].map((x,i)=>`<i${i==4?" class='lit'":""}>${x}</i>`).join("")}</span>`;
+ case"pads":return`<span class="g" style="grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(${it.r},1fr)">${it.r==8?padsPush():padsLk()}</span>`;
+ case"kb25":return keys();
+ case"knob":return"";
+ case"strip":return"<span class='leds'>"+"<i></i>".repeat(t=="Touch strip"?31:12)+"</span>";
+ case"screen":return t=="Display"?disp():`<span class="lks"><small>Pad Mode</small>Drum</span>`;
+ case"sess":return sess();
+ case"pane":{
+  if(t=="Browser")return`<span class="nm">Browser</span><span class="list">${["Sounds","Drums","Instruments","Audio Effects","MIDI Effects","Plug-Ins","Clips","Samples","Grooves"].map((x,i)=>`<i${i==2?" class='on'":""}>${x}</i>`).join("")}</span>`;
+  if(t=="Mixer")return`<span class="nm">Mixer</span><span class="mx">${[0,1,2,3,4,5,6,7].map(c=>`<i><b style="height:${[70,55,62,40,0,0,0,0][c]}%;background:${TC[c]||"#555"}"></b></i>`).join("")}</span>`;
+  if(t=="Clip View")return`<span class="nm">Clip View</span><span class="roll">${[[8,30,20,40],[40,20,55,25],[62,30,70,15],[20,60,12,55]].map(n=>`<i style="left:${n[0]}%;top:${n[1]}%;width:${n[2]/4}%"></i><i style="left:${n[2]+20}%;top:${n[3]}%;width:9%"></i>`).join("")}</span>`;
+  if(t=="Device View")return`<span class="nm">Device View</span><span class="devs">${["Drift","EQ Eight","Reverb"].map(x=>`<i><b>${x}</b>${"<u></u>".repeat(4)}</i>`).join("<em>›</em>")}</span>`;
+  if(t.startsWith("Scenes"))return`<span class="nm">Main</span><span class="scn">${"<i>▶</i>".repeat(6)}</span>`;
+  return`<span class="nm">${t}</span>`}
+ default:{
+  const lab=t.replace(/^(Encoder|Pad) bank up$/,"▲").replace(/^(Encoder|Pad) bank down$/,"▼").replace("Scene launch >","&gt;").replace(" (back)","");
+  const led={Play:"#5ee08a",Record:"#ff5c5c",Metronome:"#fff",Session:"#fff",Note:"#fff",Shift:"#fff"}[t];
+  return led&&it.k=="btn"?`<span style="color:${led}">${lab}</span>`:lab}
+ }
+}
 function render(){
- const d=D[cur];
- dev.className="dev "+cur;dev.style.aspectRatio=d.W+"/"+d.H;
- dev.innerHTML=d.items.map((it,i)=>it.x==null?"":`<button data-i="${i}" class="${it.k}" title="${it.n}" aria-label="${it.n}" style="left:${it.x}%;top:${pct(it.y,d.H)};width:${it.w}%;height:${pct(it.h,d.H)}">${inner(it)}</button>`).join("");
+ const d=D[cur],sy=d.sy||1,H=d.H*sy;
+ dev.className="dev "+cur;dev.style.aspectRatio=d.W+"/"+H;
+ dev.innerHTML=d.items.map((it,i)=>it.x==null?"":`<button data-i="${i}" class="${it.k}" title="${it.n}" aria-label="${it.n}" style="left:${it.x}%;top:${pct(it.y*sy,H)};width:${it.w}%;height:${pct(it.k=="knob"?it.w:it.h*sy,H)}">${inner(it)}</button>`).join("");
  const x=d.items.map((it,i)=>it.x==null?`<button data-i="${i}">${it.n}</button>`:"").join("");
  chips.innerHTML=x?`<span>Not drawn:</span>${x}`:"";
  note.textContent=d.note;
