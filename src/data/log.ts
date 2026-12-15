@@ -27,6 +27,14 @@ export interface LogEntry {
 
 export const log: LogEntry[] = [
   {
+    date: '2026-12-15',
+    about: 'watch',
+    text: 'Video feed is now Music feed: DJ sets, live sessions and sets I picked, plus a Radio dial of places to listen beyond YouTube.',
+    notes: [
+      'Cooking and coffee are gone, so it does one thing. The Radio dial is a hand-picked list of stations and archives to try, from Radio Garden’s globe of live stations to KEXP, NTS and the Live Music Archive.',
+    ],
+  },
+  {
     date: '2026-12-14',
     about: 'seattle-grocery-deals',
     text: 'Seattle Grocery Deals is on the App Store for iPhone and iPad: the week’s Seattle grocery sales, sorted, free.',
