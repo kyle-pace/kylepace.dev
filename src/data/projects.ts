@@ -39,16 +39,16 @@ export const projectHref = (p: Pick<Project, 'slug' | 'url'>) => p.url ?? `https
 export const projects: Project[] = [
   {
     slug: 'watch',
-    title: 'Video feed',
-    blurb: 'A YouTube homepage with only the channels I picked.',
+    title: 'Music feed',
+    blurb: 'DJ sets, live sessions and places to listen to music on the web.',
     summary:
-      'A YouTube homepage with only the channels I picked: 24/7 synthwave and lofi streams to put on, plus the newest videos from the music, cooking and coffee channels I actually watch. Each section has its own page, and everything plays right on the page.',
+      'A music homepage with only what I picked: 24/7 streams to put on, DJ sets and live sessions from the YouTube channels I actually watch, and a Radio dial of stations and mix archives beyond YouTube, from Radio Garden to KEXP and NTS. Everything on YouTube plays right on the page.',
     status: 'in-progress',
     accent: 'coral',
     started: 'December 2026',
     repo: 'kyle-pace/video-feed',
     imageAlt:
-      'Video feed in dark mode: links to Listen, Learn music, Cooking and Coffee above an On air row of live music streams, each with a red Live lamp.',
+      'Music feed in dark mode: links to Listen, DJ sets, Live sessions, Learn music and Radio dial above an On air row of live music streams, each with a red Live lamp.',
   },
   {
     slug: 'cooking-reference',
