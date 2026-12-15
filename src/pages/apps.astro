@@ -242,11 +242,12 @@ const statusLabel = { live: 'Live', beta: 'Beta', 'coming-soon': 'Coming soon' }
     gap: var(--space-3);
   }
 
-  /* Apple's badge at 45px tall, the same height as the TestFlight badge (Apple's minimum
-     is 40px), drawn as is: no fill behind it, so its rounded corners stay clean in dark mode. */
+  /* Apple's badge at 54px tall (Kyle, 2026-12-14: a bit bigger than the 45px TestFlight
+     badge; Apple's minimum is 40px), drawn as is: no fill behind it, so its rounded corners
+     stay clean in dark mode. */
   .badge img {
     display: block;
-    height: 2.8125rem;
+    height: 3.375rem;
     width: auto;
   }
 
