@@ -152,7 +152,8 @@ shelf:[
 ['core','Learning Synths','Filters, envelopes and oscillators, hands on.','https://learningsynths.ableton.com/']
 ]},
 {t:'Core',d:'What to use now.',shelf:[
-['core','Piano Marvel','Daily piano practice: Method, Technique, SASR.','https://pianomarvel.com'],
+['core','Dr. Jay\'s Ableton course','Main track: one lesson a weeknight, hands-on in Live.','https://www.udemy.com/course/music-production-with-ableton-live-12/'],
+['core','Piano Marvel','Optional piano: Method, Technique, SASR.','https://pianomarvel.com'],
 ['core','Practice plan','Your 8-week plan and daily routine.','https://claude.ai/artifact/89TXbXMq2PXuX2imDtJjVs'],
 ['core','Live 12 manual','The reference for every device here.','https://www.ableton.com/en/live-manual/12/'],
 ['core','Push manual','Ableton\'s Push reference.','https://www.ableton.com/en/push/manual'],
@@ -160,9 +161,8 @@ shelf:[
 ['core','Launchkey Arp, Scale, Fixed Chord','Novation\'s built-in features guide.','https://userguides.novationmusic.com/hc/en-gb/articles/27537167308562'],
 ['core','Chord Map guide','Novation\'s guide to MK4 chord features.','https://support.novationmusic.com/hc/en-gb/articles/20346898821778-Chord-Map-Guide']
 ]},
-{t:'Later',d:'Parked on purpose. Daily practice first.',alt:1,shelf:[
+{t:'Later',d:'Parked on purpose. The weekly sessions come first.',alt:1,shelf:[
 ['later','Melodics','Pads and keys lessons.','https://melodics.com'],
-['later','Dr. Jay Teaches Music','YouTube lessons in a style you like.','https://www.youtube.com/results?search_query=Dr.+Jay+Teaches+Music'],
 ['later','Jon Makes Beats','YouTube beat making.','https://www.youtube.com/results?search_query=Jon+Makes+Beats'],
 ['later','M-VAVE FM-1','Your pocket FM synth.','https://www.google.com/search?q=M-VAVE+FM-1+manual']
 ]}]
@@ -287,14 +287,14 @@ if(fEl){
 
 if(page=='index'){
  const W=[
-["Wake the hands up","Dec 14 to 20","C and G five-finger patterns","Find your home Method segment: skim Level 1, stop where it takes 2 to 3 tries. Take the Beginner SASR once this week.","First chords, lessons 1 and 2: what a chord is, then C, F and G major","Learn your tools 1: Launchkey firmware and setup, Learn Push 2 (Overview, Navigate and Browse, Step sequencing, Playing drums), Ableton Learn Beats course"],
-["Your first lofi loop","Dec 21 to 27","G major scale","Method in your home segment, plus Path of the Wind in Learn mode","First chords, lesson 3: A, D and E minor. Move slowly between C, Am, F and G","Learn your tools 2: Learn Push 2 (Play melodies, Play chords, Note Mode), Launchkey MK4 Chord Map and arp. Record your C, Am, F, G into Electric."],
-["Smooth moves","Dec 28 to Jan 3","Chord inversion exercises","Method, plus Path of the Wind in Play mode for a score","First chords, lessons 4 and 5: hearing major vs minor, then inversions","Learn your tools 3: Learn Push 2 (Sampling, Slicing, Session View), Learning Music chords and basslines, Rachel K Collier's Launchkey walkthrough"],
-["Mix and synths","Jan 4 to 10","F major scale","Method, plus One Summer's Day. Retake the SASR once.","First chords, lessons 6 and 7: 7th chords, then both hands (left hand plays the root)","Learn your tools 4: Learn Push 2 (Mixing, Automation, Sidechaining), Learning Synths. Add bass and the lofi chain to your loop."],
-["First track","Jan 11 to 17","A minor scale and arpeggio","Method, plus start Merry-Go-Round of Life (easy)","Lofi 1: Fmaj7, Em7, Dm7, Cmaj7","Swap Lofi 1 into your loop, arrange to about 1:30 and export. Your first lofi track."],
-["Night drives","Jan 18 to 24","Arpeggio exercises","Method, plus Merry-Go-Round in small chunks","Synthwave 1: Am, F, C, G (all chords you already know)","Drift pad and drums at 100 BPM, with a gated snare"],
-["Pump and polish","Jan 25 to 31","E minor scale","Method, plus Merry-Go-Round hands together, with pedal","Just the Two of Us: Abmaj7, G7, Cm7, Bbm7 Eb7","Arpeggiated pluck, Wavetable bass, sidechain pump, balance levels"],
-["Finish","Feb 1 to 7","Your choice","Retake the SASR. Play your best piece in Play mode and record it.","Anime: Fmaj7, G, Em7, Am7, then review everything","Finish and export your synthwave track"]
+["Wake the hands up","Dec 14 to 20","Old plan: daily Piano Marvel and chord lessons 1 and 2","Learn your tools 1: Launchkey setup, Learn Push 2 basics, Ableton Learn Beats course","C and G five-finger patterns"],
+["Fresh start in Live","Dec 21 to 27","Start the course from the top: the interface, the browser, Session View and clips. Copy every step in your own set.","Open an empty set. Build one 4 to 8 bar drum loop on Push 2, then save it as Loop 1.","Chord lesson 3: A, D and E minor"],
+["Loops","Dec 28 to Jan 3","Keep going in order. Hands-on focus: MIDI clips, instruments, recording from the Launchkey and editing notes.","Empty set again: drums, then chords you play on the Launchkey or FP-10, then a simple bass line. Save it as Loop 2.","Chord lessons 4 and 5"],
+["Sound and swing","Jan 4 to 10","Keep going. Hands-on focus: audio effects, groove and swing, working with samples.","Give your favourite loop the lofi chain and some swing (see Recipes). Then make one new loop.","Chord lessons 6 and 7"],
+["First track","Jan 11 to 17","Keep going. Hands-on focus: Arrangement View, turning loops into a song, simple automation.","Arrange your best loop into a 1 to 2 minute lofi track: intro, main part, a break, an ending. Export it. First track done.","Play your track's chords on the FP-10"],
+["Mix it","Jan 18 to 24","Keep going. Hands-on focus: mixing basics, levels, panning, EQ and compression.","Give track 1 a quick mix and export again. Then start track 2 from an empty set.","5 minutes of Piano Marvel"],
+["Finish line","Jan 25 to 31","Keep going, or rewatch any lesson that didn't stick.","Finish track 2, plus a quick track 3 if it's flowing. Export them. Two or three simple finished tracks.","5 minutes of Piano Marvel"],
+["Stretch: synthwave","Feb 1 to 7","Any synth lessons in the course, plus Learning Synths for filters and envelopes.","Stretch goal, no pressure: a short synthwave sketch with a Drift pad, an arp and a gated snare.","5 minutes of Piano Marvel"]
  ];
 
  const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
@@ -309,20 +309,21 @@ if(page=='index'){
  const fmt=t0.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
  const $=id=>document.getElementById(id);
  $('when').textContent=diff<0?`${fmt}. Week 1 starts Monday, December 14. Here's a preview.`:diff>=56?`${fmt}. All 8 weeks done. Keep the daily habit going.`:`${fmt} · Week ${wi+1}, day ${di+1}: ${w[0]}`;
- const prev=LOG.filter(e=>e.date<ymd(t0)&&e.next).sort((x,y)=>x.date<y.date?1:-1)[0];
- $('tasks').innerHTML=(prev?`<div class="task"><span class="mins">Next</span><div><b>From your last session</b><span>${esc(prev.next)}</span></div></div>`:'')+[["4 min","Technique",w[2],""],["8 min","Method or piece",w[3],""],["3 min","Chords",w[4],'<a href="chords.html#ladder">Open the chord lessons</a>']].map(t=>`<div class="task"><span class="mins">${t[0]}</span><div><b>${t[1]}</b><span>${t[2]}</span>${t[3]?'<br>'+t[3]:''}</div></div>`).join('');
- const dow=t0.getDay();
- $('beat').textContent=w[5]+'.';
- $('beatwhen').textContent=(dow===0||dow===6)?'Today or tomorrow, 45 to 60 minutes':'This weekend, 45 to 60 minutes';
+ const dow=t0.getDay(),wkend=dow===0||dow===6;
+ $('todayh').textContent=wkend?'Today: weekend build in Live':'Tonight: one Dr. Jay lesson';
+ const prev=LOG.filter(e=>e.date<ymd(t0)&&e.date>=ymd(new Date(t0-3*864e5))&&e.next).sort((x,y)=>x.date<y.date?1:-1)[0];
+ $('tasks').innerHTML=(prev?`<div class="task"><span class="mins">Next</span><div><b>From your last session</b><span>${esc(prev.next)}</span></div></div>`:'')+(wkend?[["1.5 to 2 hr","Weekend build",w[3],'<a href="recipes.html">Open the recipes</a>'],["30 to 40 min","Or catch up on a Dr. Jay lesson",w[2],""]]:[["30 to 40 min","One Dr. Jay lesson, hands-on in Live",w[2],""]]).concat([["Optional","Piano, 5 min if you feel like it",w[4],'<a href="chords.html#ladder">Open the chord lessons</a>']]).map(t=>`<div class="task"><span class="mins">${t[0]}</span><div><b>${t[1]}</b><span>${t[2]}</span>${t[3]?'<br>'+t[3]:''}</div></div>`).join('');
+ $('beat').textContent=w[3];
+ $('beatwhen').textContent=wkend?'Today or tomorrow, 1.5 to 2 hours':'This weekend, 1.5 to 2 hours';
  const te=byDate[ymd(t0)];
  $('todaynote').innerHTML=te?`<b>Logged today.</b> ${esc(te.note||(te.did||[]).join('. '))}`:'<b>Not logged yet.</b> When you\'re done, tell Claude in the Music Lerning project what you worked on, and it will add it here.';
  const strip=i=>DN.map((d,j)=>{const dt=dayDate(i,j),e=byDate[ymd(dt)],isT=i==wi&&j==di;return `<span class="day${e?' on':''}${isT?' is-today':''}" title="${esc(d+(e?': '+(e.did||[]).join(', '):''))}"><i aria-hidden="true">${e?'✓':''}</i>${d.slice(0,2)}<span class="vh">${e?' practised':' no entry'}</span></span>`}).join('');
  const cnt=i=>DN.filter((d,j)=>byDate[ymd(dayDate(i,j))]).length;
- $('strip').innerHTML=strip(wi);$('wkcount').textContent=`${cnt(wi)} of 7 this week`;
+ $('strip').innerHTML=strip(wi);$('wkcount').textContent=`${cnt(wi)} this week, aim for 4`;
  const inPlan=LOG.filter(e=>{const d=Math.round((pd(e.date)-st0)/864e5);return d>=0&&d<56}).length;
- $('fill').style.width=(inPlan/56*100)+'%';$('count').textContent=inPlan+' of 56 days';
+ $('fill').style.width=Math.min(100,inPlan/32*100)+'%';$('count').textContent=inPlan+(inPlan==1?' session':' sessions')+' logged';
  const entry=e=>`<article class="jr"><div class="jd">${esc(pd(e.date).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}${e.mins?` · ${esc(e.mins)} min`:''}</div><div>${(e.did||[]).length?`<ul>${e.did.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}</div></article>`;
- $('weeks').innerHTML=W.map((x,i)=>{const es=DN.map((d,j)=>byDate[ymd(dayDate(i,j))]).filter(Boolean);return `<details class="wk${i==wi?' cur':''}"${i==wi?' open':''}><summary><span class="n">${i+1}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="c">${es.length} of 7</span></summary><div class="wkb"><dl><dt>Technique</dt><dd>${x[2]}</dd><dt>Method or piece</dt><dd>${x[3]}</dd><dt>Chords</dt><dd>${x[4]}</dd><dt>Weekend session</dt><dd>${x[5]}</dd></dl><div class="strip">${strip(i)}</div>${es.length?`<div class="jlist">${es.map(entry).join('')}</div>`:''}</div></details>`}).join('');
+ $('weeks').innerHTML=W.map((x,i)=>{const es=DN.map((d,j)=>byDate[ymd(dayDate(i,j))]).filter(Boolean);return `<details class="wk${i==wi?' cur':''}"${i==wi?' open':''}><summary><span class="n">${i+1}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="c">${es.length} logged</span></summary><div class="wkb"><dl><dt>${i?'Weeknights, 3 x 30 to 40 min':'Daily'}</dt><dd>${x[2]}</dd><dt>${i?'Weekend build, 1.5 to 2 hours':'Weekend session'}</dt><dd>${x[3]}</dd><dt>${i?'Piano, optional':'Piano'}</dt><dd>${x[4]}</dd></dl><div class="strip">${strip(i)}</div>${es.length?`<div class="jlist">${es.map(entry).join('')}</div>`:''}</div></details>`}).join('');
  const recent=LOG.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,10);
  $('journal').innerHTML=recent.length?recent.map(entry).join(''):'<p class="none">No entries yet. Tell Claude what you practised and it shows up here.</p>';
 }
