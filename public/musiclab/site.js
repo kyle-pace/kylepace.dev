@@ -152,7 +152,7 @@ shelf:[
 ['core','Learning Synths','Filters, envelopes and oscillators, hands on.','https://learningsynths.ableton.com/']
 ]},
 {t:'Core',d:'What to use now.',shelf:[
-['core','Dr. Jay\'s Ableton course','Main track: one lesson a weeknight, hands-on in Live.','https://www.udemy.com/course/music-production-with-ableton-live-12/'],
+['core','Dr. Jay\'s Ableton course','Main track: one lesson a weeknight, hands-on in Live.','https://www.doctorjteachesmusic.com/course/ableton-live-12-course'],
 ['core','Piano Marvel','Optional piano: Method, Technique, SASR.','https://pianomarvel.com'],
 ['core','Practice plan','Your 8-week plan and daily routine.','https://claude.ai/artifact/89TXbXMq2PXuX2imDtJjVs'],
 ['core','Live 12 manual','The reference for every device here.','https://www.ableton.com/en/live-manual/12/'],
